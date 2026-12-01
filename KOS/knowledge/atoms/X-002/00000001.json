@@ -1,0 +1,98 @@
+{
+  "author": "coordinator",
+  "body": "Both arms retrieved all three exact gold revisions within five results. KOS ranked the gold one position earlier on resumption and closure, and tied on storage. An untimed-for-report preflight and the recorded eight-repetition run returned identical rankings; the extracted archive file manifest was unchanged. For supplemental manual prose assessment, returned docs/architecture.md:3 explains the Git/JSON arrangement but gives no measured scale/concurrency trigger. Returned AGENTS.md:3,7–10 covers canonical atoms rather than chat and the work gates, so its higher-ranked Markdown result is useful on resumption. For closure, returned docs/workflow.md:14,20 covers review, feedback and re-verification after scope changes; returned docs/architecture.md:8 states the evidence pinning requirement. These observations describe passages found, not blind answer-quality scores. Fresh processes alternated order on one Linux x86_64 host (Intel Core i7-14700HX, Python 3.12.3); caches were not cleared. The timer includes startup, retrieval and stdout capture; KOS emits full atoms while baseline emits paths/IDs, so the five-result budget is not byte-matched. The three hand-selected queries, tiny shared seed and varied local timings do not establish productivity, cold-disk latency, a general retrieval advantage or the value of graph expansion.",
+  "context": {
+    "ranks_and_median_ms": {
+      "closure": {
+        "baseline": {
+          "gold_rank": 3,
+          "median_ms": 71.57
+        },
+        "kos": {
+          "gold_rank": 2,
+          "median_ms": 91.45
+        }
+      },
+      "resume": {
+        "baseline": {
+          "gold_rank": 2,
+          "median_ms": 102.96
+        },
+        "kos": {
+          "gold_rank": 1,
+          "median_ms": 91.4
+        }
+      },
+      "storage": {
+        "baseline": {
+          "gold_rank": 1,
+          "median_ms": 91.2
+        },
+        "kos": {
+          "gold_rank": 1,
+          "median_ms": 94.36
+        }
+      }
+    },
+    "review": {
+      "disposition": "pass; no blocking code findings",
+      "notes": [
+        "The harness does not preflight absent gold revisions; coordinator confirmed every pinned gold record in the seed for this run.",
+        "Payload asymmetry limits timing interpretation."
+      ],
+      "role": "kos-reviewer",
+      "session": "ses_dcdacf89affeSe2sDBqwIgeGsi"
+    },
+    "runs_per_case_per_arm": 8,
+    "summary": {
+      "baseline": {
+        "coverage": 1.0,
+        "denominator": 3,
+        "hits": 3
+      },
+      "kos": {
+        "coverage": 1.0,
+        "denominator": 3,
+        "hits": 3
+      }
+    }
+  },
+  "id": "X-002",
+  "kind": "experience",
+  "links": [
+    {
+      "revision": 2,
+      "target": "W-002",
+      "type": "relates_to"
+    },
+    {
+      "revision": 1,
+      "target": "E-aba578618f1e46da",
+      "type": "derives_from"
+    },
+    {
+      "revision": 1,
+      "target": "E-ed74e7ba7d194720",
+      "type": "derives_from"
+    },
+    {
+      "revision": 1,
+      "target": "D-003",
+      "type": "relates_to"
+    }
+  ],
+  "recorded_at": "2026-12-01T15:59:23+00:00",
+  "revision": 1,
+  "schema_version": 1,
+  "sources": [
+    "benchmarks/w002_cases.json",
+    "Seed 31e35b1e351579f2b8c565100dc7931b2967358e: Research/KOS/AGENTS.md and Research/KOS/docs/{architecture,workflow}.md"
+  ],
+  "status": "observed",
+  "tags": [
+    "feedback",
+    "dogfood",
+    "evaluation"
+  ],
+  "title": "Frozen-seed retrieval pilot tied on gold coverage"
+}

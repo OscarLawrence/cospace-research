@@ -1,0 +1,44 @@
+{
+  "author": "coordinator",
+  "body": "Prevent passing evidence from being reused after source edits; define a reproducible tree fingerprint excluding generated artifacts and changing evidence files.",
+  "context": {},
+  "id": "W-003",
+  "kind": "work",
+  "links": [
+    {
+      "target": "R-002",
+      "type": "implements"
+    },
+    {
+      "target": "D-001",
+      "type": "depends_on"
+    },
+    {
+      "revision": 1,
+      "target": "E-2fec6a84debc46d9",
+      "type": "evaluates"
+    }
+  ],
+  "recorded_at": "2026-12-01T16:07:39+00:00",
+  "revision": 3,
+  "schema_version": 1,
+  "sources": [],
+  "status": "reported",
+  "tags": [
+    "backlog",
+    "dogfood"
+  ],
+  "title": "Bind verification to source snapshot",
+  "work": {
+    "acceptance": [
+      "Verification records a deterministic source fingerprint",
+      "Closure rejects evidence after a relevant source change",
+      "Regression tests cover changed and unchanged source snapshots"
+    ],
+    "feedback": "X-003@1 records why an actual command exit of zero is not sufficient when the sampled source drifted, and the limits of the check. D-005@1 records the design.",
+    "owner": "coordinator",
+    "priority": 2,
+    "review": "Independent kos-reviewer static PASS, no blockers (ses_dcda47e53ffeT3vlSWHLRAnuu4); notes recorded in X-003@1. Coordinator executed make check.",
+    "state": "done"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "author": "coordinator",
+  "body": "\n[stderr]\ntest_bad_links_and_path (test_kernel.KernelTests.test_bad_links_and_path) ... ok\ntest_context_limit_cycle (test_kernel.KernelTests.test_context_limit_cycle) ... ok\ntest_dependency (test_kernel.KernelTests.test_dependency) ... ok\ntest_graph_pinned_and_reverse (test_kernel.KernelTests.test_graph_pinned_and_reverse) ... ok\ntest_no_direct_completion (test_kernel.KernelTests.test_no_direct_completion) ... ok\ntest_revision_and_conflict (test_kernel.KernelTests.test_revision_and_conflict) ... ok\ntest_search_and_limit (test_kernel.KernelTests.test_search_and_limit) ... ok\ntest_stale_evidence (test_kernel.KernelTests.test_stale_evidence) ... ok\ntest_work_evidence_loop (test_kernel.KernelTests.test_work_evidence_loop) ... ok\ntest_coverage_counts_only_the_exact_revision_inside_budget (test_w002.BenchmarkTests.test_coverage_counts_only_the_exact_revision_inside_budget) ... ok\ntest_incomplete_corpus_and_subprocess_failures_are_clear (test_w002.BenchmarkTests.test_incomplete_corpus_and_subprocess_failures_are_clear) ... ok\ntest_replay_preserves_rankings_identity_and_snapshot (test_w002.BenchmarkTests.test_replay_preserves_rankings_identity_and_snapshot) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 2.759s\n\nOK\n",
+  "context": {
+    "verification": {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "output_bytes": 1274,
+      "output_sha256": "3905c49612d4f7559a823a3ddaa22d6cb02b8500da05d1767b0f11e3a76376ed",
+      "truncated": false,
+      "work_id": "W-002"
+    }
+  },
+  "id": "E-ed74e7ba7d194720",
+  "kind": "evidence",
+  "links": [
+    {
+      "revision": 2,
+      "target": "W-002",
+      "type": "evaluates"
+    }
+  ],
+  "recorded_at": "2026-12-01T15:58:50+00:00",
+  "revision": 1,
+  "schema_version": 1,
+  "sources": [
+    "local subprocess execution"
+  ],
+  "status": "observed",
+  "tags": [],
+  "title": "Verification of W-002"
+}

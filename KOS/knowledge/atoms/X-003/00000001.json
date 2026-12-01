@@ -1,0 +1,44 @@
+{
+  "author": "coordinator",
+  "body": "The W-003 regression suite passed. It exercises a command that exits zero but changes source: evidence preserves the real subprocess exit code, records drift, and cannot close work even if the source is restored later. Excluding atom writes allows evidence and feedback to be captured without invalidating the source fingerprint. Independent static review passed; the reviewer noted that a symlink to a store inside a scanned source path is rejected before descent, and suggested explicit regressions for an in-place byte edit in the closure test and an unknown snapshot version. These were nonblocking. Freshness is limited to the sampled paths and times and does not attest to the environment.",
+  "context": {
+    "independent_review": {
+      "agent": "kos-reviewer",
+      "result": "pass (static review; reviewer did not execute tests)",
+      "session": "ses_dcda47e53ffeT3vlSWHLRAnuu4"
+    }
+  },
+  "id": "X-003",
+  "kind": "experience",
+  "links": [
+    {
+      "revision": 2,
+      "target": "W-003",
+      "type": "relates_to"
+    },
+    {
+      "revision": 1,
+      "target": "E-2fec6a84debc46d9",
+      "type": "derives_from"
+    },
+    {
+      "revision": 1,
+      "target": "D-005",
+      "type": "relates_to"
+    }
+  ],
+  "recorded_at": "2026-12-01T16:07:34+00:00",
+  "revision": 1,
+  "schema_version": 1,
+  "sources": [
+    "tests/test_snapshot.py",
+    "kos/snapshot.py"
+  ],
+  "status": "observed",
+  "tags": [
+    "feedback",
+    "verification",
+    "snapshot"
+  ],
+  "title": "Source freshness needs separate command and snapshot outcomes"
+}

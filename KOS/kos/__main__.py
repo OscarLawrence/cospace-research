@@ -1,4 +1,4 @@
-"""Stable JSON CLI. Run from repository root: python -m kos --help."""
+"""Stable JSON CLI. Run from the KOS project directory: python -m kos --help."""
 import argparse
 import hashlib
 import json
@@ -8,6 +8,7 @@ import sys
 import uuid
 from pathlib import Path
 from .store import Store, KosError, atom, canonical, KINDS
+from .snapshot import VERSION as SNAPSHOT_VERSION
 
 def parser():
     p=argparse.ArgumentParser(prog='kos'); p.add_argument('--root',default=os.getenv('KOS_ROOT','knowledge'))
@@ -48,6 +49,7 @@ def run(args):
         argv=args.argv[1:] if args.argv and args.argv[0]=='--' else args.argv
         if not argv or args.timeout<1: raise KosError('provide command argv after -- and positive timeout')
         if a['work']['state']!='active': raise KosError('start work before verification')
+        snapshot={'version':SNAPSHOT_VERSION,'before':st.snapshot(),'after':None}
         try:
             r=subprocess.run(argv,capture_output=True,timeout=args.timeout,check=False)
             code=r.returncode; output=r.stdout+b'\n[stderr]\n'+r.stderr
@@ -55,12 +57,19 @@ def run(args):
             code=124; output=(e.stdout or b'')+b'\n[timeout]\n'+(e.stderr or b'')
         except OSError as e:
             code=127; output=str(e).encode()
+        try:
+            snapshot['after']=st.snapshot()
+        except KosError as e:
+            snapshot['error']=str(e)
+        else:
+            if snapshot['before']!=snapshot['after']:
+                snapshot['error']='source snapshot changed during verification'
         digest=hashlib.sha256(output).hexdigest()
         # Keep bounded output in git; never run commands that print secrets.
         text=output[:16000].decode('utf-8',errors='replace')
         eid='E-'+uuid.uuid4().hex[:16]
-        e=atom(eid,'evidence',f'Verification of {a["id"]}',text or '(empty output)',author=args.author,status='observed',sources=['local subprocess execution'],links=[{'type':'evaluates','target':a['id'],'revision':a['revision']}],context={'verification':{'work_id':a['id'],'argv':argv,'exit_code':code,'output_sha256':digest,'output_bytes':len(output),'truncated':len(output)>16000}})
-        return st.put(e,expected_revision=0),0 if code==0 else 1
+        e=atom(eid,'evidence',f'Verification of {a["id"]}',text or '(empty output)',author=args.author,status='observed',sources=['local subprocess execution'],links=[{'type':'evaluates','target':a['id'],'revision':a['revision']}],context={'verification':{'work_id':a['id'],'argv':argv,'exit_code':code,'output_sha256':digest,'output_bytes':len(output),'truncated':len(output)>16000,'source_snapshot':snapshot}})
+        return st.put(e,expected_revision=0),0 if code==0 and 'error' not in snapshot else 1
     w=dict(a['work']); links=list(a['links'])
     if a['revision']!=args.expect: raise KosError('stale work revision')
     if cmd=='start':

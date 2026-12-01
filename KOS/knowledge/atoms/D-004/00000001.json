@@ -1,0 +1,29 @@
+{
+  "author": "coordinator",
+  "body": "Retain the W-002 harness as a repeatable coverage check. Do not tune against these three queries or infer a productivity advantage from the tied top-five coverage and local command timings. If more retrieval investment is considered, first compare graph context and file search on held-out resumption tasks with the same starting clue and result budget. Judge supporting facts independently, and record correct handoff rate and elapsed task time before considering new retrieval infrastructure.",
+  "context": {},
+  "id": "D-004",
+  "kind": "decision",
+  "links": [
+    {
+      "revision": 1,
+      "target": "X-002",
+      "type": "derives_from"
+    },
+    {
+      "revision": 2,
+      "target": "W-002",
+      "type": "relates_to"
+    }
+  ],
+  "recorded_at": "2026-12-01T15:59:23+00:00",
+  "revision": 1,
+  "schema_version": 1,
+  "sources": [],
+  "status": "reported",
+  "tags": [
+    "dogfood",
+    "evaluation"
+  ],
+  "title": "Keep the retrieval pilot as a smoke benchmark"
+}

@@ -1,0 +1,47 @@
+{
+  "author": "coordinator",
+  "body": "Hash sorted KOS-relative file paths and SHA-256 digests of raw bytes under explicit project source roots, independent of Git and the configured atom store. Compare pre- and post-command samples and require a matching current sample for each newly published completion. Do not reinterpret historical completions. This is a local freshness check, not attestation: environment, external dependencies, and transient changes between samples are outside its guarantees.",
+  "context": {
+    "alternatives": [
+      "Git HEAD (omits dirty and untracked files)",
+      "Git index enumeration (couples to Git and checkout layout)",
+      "unbounded tree scan (includes unrelated and generated inputs)"
+    ]
+  },
+  "id": "D-005",
+  "kind": "decision",
+  "links": [
+    {
+      "revision": 2,
+      "target": "W-003",
+      "type": "informs"
+    },
+    {
+      "revision": 1,
+      "target": "R-002",
+      "type": "implements"
+    },
+    {
+      "revision": 1,
+      "target": "D-001",
+      "type": "relates_to"
+    },
+    {
+      "revision": 1,
+      "target": "X-001",
+      "type": "derives_from"
+    }
+  ],
+  "recorded_at": "2026-12-01T16:03:12+00:00",
+  "revision": 1,
+  "schema_version": 1,
+  "sources": [
+    "docs/architecture.md"
+  ],
+  "status": "reported",
+  "tags": [
+    "verification",
+    "snapshot"
+  ],
+  "title": "Bind new closure to a versioned working-tree fingerprint"
+}

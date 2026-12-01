@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "cases": [
+    {
+      "id": "storage",
+      "question": "Why use versioned JSON and Git, and what would justify revisiting that choice?",
+      "query": "json git storage constraints",
+      "gold": [{"id": "D-001", "revision": 1}]
+    },
+    {
+      "id": "resume",
+      "question": "What replaces chat history on resume, and what must each work item contain?",
+      "query": "resume chat history acceptance criteria",
+      "gold": [{"id": "R-001", "revision": 1}]
+    },
+    {
+      "id": "closure",
+      "question": "What evidence, review and feedback are required to close work after scope changes?",
+      "query": "scope change passing evidence review feedback",
+      "gold": [{"id": "R-002", "revision": 1}]
+    }
+  ]
+}

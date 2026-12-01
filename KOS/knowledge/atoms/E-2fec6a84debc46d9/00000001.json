@@ -1,0 +1,40 @@
+{
+  "author": "coordinator",
+  "body": "python3 -m unittest discover -s tests -v\npython3 -m kos validate\n{\n  \"atoms\": 20,\n  \"revisions\": 25\n}\n\n[stderr]\ntest_bad_links_and_path (test_kernel.KernelTests.test_bad_links_and_path) ... ok\ntest_context_limit_cycle (test_kernel.KernelTests.test_context_limit_cycle) ... ok\ntest_dependency (test_kernel.KernelTests.test_dependency) ... ok\ntest_graph_pinned_and_reverse (test_kernel.KernelTests.test_graph_pinned_and_reverse) ... ok\ntest_no_direct_completion (test_kernel.KernelTests.test_no_direct_completion) ... ok\ntest_revision_and_conflict (test_kernel.KernelTests.test_revision_and_conflict) ... ok\ntest_search_and_limit (test_kernel.KernelTests.test_search_and_limit) ... ok\ntest_stale_evidence (test_kernel.KernelTests.test_stale_evidence) ... ok\ntest_work_evidence_loop (test_kernel.KernelTests.test_work_evidence_loop) ... ok\ntest_atom_store_reached_through_external_alias_is_still_excluded (test_snapshot.SnapshotTests.test_atom_store_reached_through_external_alias_is_still_excluded) ... ok\ntest_digest_reproducibility_and_exact_manifest (test_snapshot.SnapshotTests.test_digest_reproducibility_and_exact_manifest) ... ok\ntest_drift_keeps_actual_exit_and_cannot_close_even_after_restore (test_snapshot.SnapshotTests.test_drift_keeps_actual_exit_and_cannot_close_even_after_restore) ... ok\ntest_inclusions_and_exclusions (test_snapshot.SnapshotTests.test_inclusions_and_exclusions) ... ok\ntest_legacy_evidence_cannot_close_but_history_still_validates (test_snapshot.SnapshotTests.test_legacy_evidence_cannot_close_but_history_still_validates) ... ok\ntest_post_scan_failure_records_nonclosing_evidence (test_snapshot.SnapshotTests.test_post_scan_failure_records_nonclosing_evidence) ... ok\ntest_pre_scan_failure_does_not_run_command_or_write_evidence (test_snapshot.SnapshotTests.test_pre_scan_failure_does_not_run_command_or_write_evidence) ... ok\ntest_rejects_in_scope_symlink_special_file_and_scan_error (test_snapshot.SnapshotTests.test_rejects_in_scope_symlink_special_file_and_scan_error) ... ok\ntest_stale_finish_and_revise_then_reverify (test_snapshot.SnapshotTests.test_stale_finish_and_revise_then_reverify) ... ok\ntest_coverage_counts_only_the_exact_revision_inside_budget (test_w002.BenchmarkTests.test_coverage_counts_only_the_exact_revision_inside_budget) ... ok\ntest_incomplete_corpus_and_subprocess_failures_are_clear (test_w002.BenchmarkTests.test_incomplete_corpus_and_subprocess_failures_are_clear) ... ok\ntest_replay_preserves_rankings_identity_and_snapshot (test_w002.BenchmarkTests.test_replay_preserves_rankings_identity_and_snapshot) ... ok\n\n----------------------------------------------------------------------\nRan 21 tests in 5.160s\n\nOK\n",
+  "context": {
+    "verification": {
+      "argv": [
+        "make",
+        "check"
+      ],
+      "exit_code": 0,
+      "output_bytes": 2675,
+      "output_sha256": "2d4e9d80d41e30b6ba1ea85bb7aa5c9cd5763a7b3bc9242b6fcdb3f216681cfe",
+      "source_snapshot": {
+        "after": "c7fa69fc8e347ee5670e222d14f13e359a3bc996add344df1d027d3f981039cb",
+        "before": "c7fa69fc8e347ee5670e222d14f13e359a3bc996add344df1d027d3f981039cb",
+        "version": 1
+      },
+      "truncated": false,
+      "work_id": "W-003"
+    }
+  },
+  "id": "E-2fec6a84debc46d9",
+  "kind": "evidence",
+  "links": [
+    {
+      "revision": 2,
+      "target": "W-003",
+      "type": "evaluates"
+    }
+  ],
+  "recorded_at": "2026-12-01T16:06:37+00:00",
+  "revision": 1,
+  "schema_version": 1,
+  "sources": [
+    "local subprocess execution"
+  ],
+  "status": "observed",
+  "tags": [],
+  "title": "Verification of W-003"
+}

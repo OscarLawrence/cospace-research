@@ -6,12 +6,14 @@ import re
 import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
+from .snapshot import VERSION as SNAPSHOT_VERSION, SnapshotError, source_snapshot
 
 KINDS = frozenset('entity concept claim observation relationship principle procedure hypothesis objective decision question experience requirement work evidence'.split())
 STATUSES = frozenset('reported observed verified inferred hypothesized disputed refuted superseded unknown'.split())
 RELATIONS = frozenset('supports contradicts depends_on relates_to derives_from implements informs addresses evaluates supersedes'.split())
 WORK_STATES = frozenset('ready active blocked done'.split())
 ID = re.compile(r'[A-Za-z0-9][A-Za-z0-9_-]{0,95}\Z')
+SHA256 = re.compile(r'[0-9a-f]{64}\Z')
 
 class KosError(ValueError):
     pass
@@ -117,11 +119,43 @@ class Store:
         for link in a['links']:
             self.get(link['target'], link.get('revision'))
 
-    def _work_gate(self, a):
+    def snapshot(self):
+        try:
+            return source_snapshot(self.atoms)
+        except SnapshotError as e:
+            raise KosError(str(e)) from e
+
+    def _work_gate(self, a, *, publication=False):
         if a['kind'] != 'work' or a['work']['state'] != 'done': return
-        checks = [self.get(l['target'], l.get('revision')) for l in a['links'] if l['type']=='evaluates' and 'revision' in l]
-        if not any(x['kind']=='evidence' and x['status']=='observed' and x.get('context',{}).get('verification',{}).get('exit_code') == 0 and x['context']['verification'].get('work_id') == a['id'] and any(l['type']=='evaluates' and l['target']==a['id'] and l.get('revision')==a['revision']-1 for l in x['links']) for x in checks):
+        passing = []
+        for link in a['links']:
+            if link['type'] != 'evaluates' or 'revision' not in link:
+                continue
+            evidence = self.get(link['target'], link['revision'])
+            v = evidence['context'].get('verification')
+            if (evidence['kind'] == 'evidence' and evidence['status'] == 'observed'
+                and isinstance(v, dict) and v.get('exit_code') == 0 and v.get('work_id') == a['id']
+                and any(l['type'] == 'evaluates' and l['target'] == a['id']
+                        and l.get('revision') == a['revision'] - 1 for l in evidence['links'])):
+                passing.append(v)
+        if not passing:
             raise KosError('done work requires pinned passing verification evidence for this work item')
+        if not publication:
+            return  # Historical validation is structural, not a check of today's tree.
+        digests = set()
+        for v in passing:
+            snapshot = v.get('source_snapshot')
+            if type(v['exit_code']) is not int or not isinstance(snapshot, dict):
+                continue
+            before = snapshot.get('before')
+            version = snapshot.get('version')
+            if (type(version) is int and version == SNAPSHOT_VERSION and 'error' not in snapshot
+                and isinstance(before, str) and SHA256.fullmatch(before) and before == snapshot.get('after')):
+                digests.add(before)
+        if not digests:
+            raise KosError('done work requires passing verification with matching source snapshots; reverify')
+        if self.snapshot() not in digests:
+            raise KosError('source snapshot changed since verification; reverify')
 
     def put(self, a, *, expected_revision):
         validate_atom(a)
@@ -143,7 +177,7 @@ class Store:
                     dep=self.get(l['target'],l.get('revision'))
                     if dep['kind']=='work' and dep['work']['state']!='done':
                         raise KosError(f'unfinished dependency: {dep["id"]}')
-        self._work_gate(a)
+        self._work_gate(a, publication=True)
         directory = self.atoms / a['id']; directory.mkdir(parents=True, exist_ok=True)
         target = directory / f"{a['revision']:08d}.json"
         # Publish only a complete file, without replacing an existing revision.
