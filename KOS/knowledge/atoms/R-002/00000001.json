@@ -1,0 +1,23 @@
+{
+  "author": "bootstrap",
+  "body": "Work completion requires relevant passing command evidence pinned to the current active work revision, a review reference and explicit feedback. Failure and uncertainty remain recorded.",
+  "context": {},
+  "id": "R-002",
+  "kind": "requirement",
+  "links": [
+    {
+      "target": "R-001",
+      "type": "implements"
+    }
+  ],
+  "recorded_at": "2026-12-01T12:49:57+00:00",
+  "revision": 1,
+  "schema_version": 1,
+  "sources": [],
+  "status": "reported",
+  "tags": [
+    "verification",
+    "epistemology"
+  ],
+  "title": "Evidence-backed closure"
+}

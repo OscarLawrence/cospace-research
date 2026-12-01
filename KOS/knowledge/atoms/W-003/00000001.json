@@ -1,0 +1,36 @@
+{
+  "author": "bootstrap",
+  "body": "Prevent passing evidence from being reused after source edits; define a reproducible tree fingerprint excluding generated artifacts and changing evidence files.",
+  "context": {},
+  "id": "W-003",
+  "kind": "work",
+  "links": [
+    {
+      "target": "R-002",
+      "type": "implements"
+    },
+    {
+      "target": "D-001",
+      "type": "depends_on"
+    }
+  ],
+  "recorded_at": "2026-12-01T12:49:57+00:00",
+  "revision": 1,
+  "schema_version": 1,
+  "sources": [],
+  "status": "reported",
+  "tags": [
+    "backlog",
+    "dogfood"
+  ],
+  "title": "Bind verification to source snapshot",
+  "work": {
+    "acceptance": [
+      "Verification records a deterministic source fingerprint",
+      "Closure rejects evidence after a relevant source change",
+      "Regression tests cover changed and unchanged source snapshots"
+    ],
+    "priority": 2,
+    "state": "ready"
+  }
+}

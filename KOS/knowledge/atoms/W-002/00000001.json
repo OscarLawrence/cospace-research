@@ -1,0 +1,40 @@
+{
+  "author": "bootstrap",
+  "body": "Build a reproducible dogfood benchmark using KOS project work items. Compare retrieving context through KOS with a README/file-search baseline; distinguish deterministic coverage from human or agent productivity.",
+  "context": {},
+  "id": "W-002",
+  "kind": "work",
+  "links": [
+    {
+      "target": "O-001",
+      "type": "addresses"
+    },
+    {
+      "target": "R-001",
+      "type": "implements"
+    },
+    {
+      "target": "D-001",
+      "type": "depends_on"
+    }
+  ],
+  "recorded_at": "2026-12-01T12:49:57+00:00",
+  "revision": 1,
+  "schema_version": 1,
+  "sources": [],
+  "status": "reported",
+  "tags": [
+    "backlog",
+    "dogfood"
+  ],
+  "title": "Measure cold-start context retrieval",
+  "work": {
+    "acceptance": [
+      "Define at least three project questions and expected atom IDs",
+      "Implement a repeatable script or test with recorded inputs and retrieval coverage",
+      "Record actual baseline and KOS results, time methodology, limitations and a follow-up decision"
+    ],
+    "priority": 1,
+    "state": "ready"
+  }
+}

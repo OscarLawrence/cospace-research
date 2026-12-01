@@ -1,0 +1,35 @@
+{
+  "author": "bootstrap",
+  "body": "python3 -m unittest discover -s tests -v\npython3 -m kos validate\n{\n  \"atoms\": 12,\n  \"revisions\": 13\n}\n\n[stderr]\ntest_bad_links_and_path (test_kernel.KernelTests.test_bad_links_and_path) ... ok\ntest_context_limit_cycle (test_kernel.KernelTests.test_context_limit_cycle) ... ok\ntest_dependency (test_kernel.KernelTests.test_dependency) ... ok\ntest_graph_pinned_and_reverse (test_kernel.KernelTests.test_graph_pinned_and_reverse) ... ok\ntest_no_direct_completion (test_kernel.KernelTests.test_no_direct_completion) ... ok\ntest_revision_and_conflict (test_kernel.KernelTests.test_revision_and_conflict) ... ok\ntest_search_and_limit (test_kernel.KernelTests.test_search_and_limit) ... ok\ntest_stale_evidence (test_kernel.KernelTests.test_stale_evidence) ... ok\ntest_work_evidence_loop (test_kernel.KernelTests.test_work_evidence_loop) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 14.054s\n\nOK\n",
+  "context": {
+    "verification": {
+      "argv": [
+        "make",
+        "check"
+      ],
+      "exit_code": 0,
+      "output_bytes": 936,
+      "output_sha256": "4c89232df4200a96c06076c50cc96c77ec5b148c447bfbb51cc65bc5f0976d9d",
+      "truncated": false,
+      "work_id": "W-001"
+    }
+  },
+  "id": "E-1ba490a5b4d04c6e",
+  "kind": "evidence",
+  "links": [
+    {
+      "revision": 2,
+      "target": "W-001",
+      "type": "evaluates"
+    }
+  ],
+  "recorded_at": "2026-12-01T12:50:15+00:00",
+  "revision": 1,
+  "schema_version": 1,
+  "sources": [
+    "local subprocess execution"
+  ],
+  "status": "observed",
+  "tags": [],
+  "title": "Verification of W-001"
+}

@@ -1,0 +1,36 @@
+{
+  "author": "bootstrap",
+  "body": "Assess whether MCP or another typed tool adapter improves agent use over CLI before implementing it.",
+  "context": {},
+  "id": "W-006",
+  "kind": "work",
+  "links": [
+    {
+      "target": "W-001",
+      "type": "depends_on"
+    },
+    {
+      "target": "W-002",
+      "type": "depends_on"
+    }
+  ],
+  "recorded_at": "2026-12-01T12:49:57+00:00",
+  "revision": 1,
+  "schema_version": 1,
+  "sources": [],
+  "status": "reported",
+  "tags": [
+    "backlog",
+    "dogfood"
+  ],
+  "title": "Evaluate agent tool adapter",
+  "work": {
+    "acceptance": [
+      "Observe at least one actual OpenCode workflow",
+      "Compare CLI and proposed adapter friction",
+      "Record decision with measured evidence and scope"
+    ],
+    "priority": 4,
+    "state": "ready"
+  }
+}

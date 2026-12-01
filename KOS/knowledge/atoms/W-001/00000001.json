@@ -1,0 +1,40 @@
+{
+  "author": "bootstrap",
+  "body": "Implement kernel and OpenCode scaffold; verify local kernel; independently review and exercise a real OpenCode session before closing.",
+  "context": {},
+  "id": "W-001",
+  "kind": "work",
+  "links": [
+    {
+      "target": "R-001",
+      "type": "implements"
+    },
+    {
+      "target": "R-002",
+      "type": "implements"
+    },
+    {
+      "target": "D-002",
+      "type": "depends_on"
+    }
+  ],
+  "recorded_at": "2026-12-01T12:49:57+00:00",
+  "revision": 1,
+  "schema_version": 1,
+  "sources": [],
+  "status": "reported",
+  "tags": [
+    "backlog",
+    "dogfood"
+  ],
+  "title": "Bootstrap and live agent smoke test",
+  "work": {
+    "acceptance": [
+      "Kernel tests and store validation pass",
+      "OpenCode V2 discovers all seven agents and five commands",
+      "Independent review report is recorded and first bounded agent interaction is observed"
+    ],
+    "priority": 2,
+    "state": "ready"
+  }
+}

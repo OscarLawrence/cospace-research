@@ -1,0 +1,36 @@
+{
+  "author": "bootstrap",
+  "body": "Measure CLI authoring friction and introduce a guided atom creation interface with validation and duplicate hints.",
+  "context": {},
+  "id": "W-004",
+  "kind": "work",
+  "links": [
+    {
+      "target": "W-002",
+      "type": "depends_on"
+    },
+    {
+      "target": "R-001",
+      "type": "implements"
+    }
+  ],
+  "recorded_at": "2026-12-01T12:49:57+00:00",
+  "revision": 1,
+  "schema_version": 1,
+  "sources": [],
+  "status": "reported",
+  "tags": [
+    "backlog",
+    "dogfood"
+  ],
+  "title": "Make knowledge authoring ergonomic",
+  "work": {
+    "acceptance": [
+      "Create atoms without manually writing managed fields",
+      "Reject invalid input and preserve provenance",
+      "Compare authoring steps against current CLI and record feedback"
+    ],
+    "priority": 3,
+    "state": "ready"
+  }
+}

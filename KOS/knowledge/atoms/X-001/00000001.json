@@ -1,0 +1,36 @@
+{
+  "author": "bootstrap",
+  "body": "The kernel regression suite exercised failure, stale work revisions, and passing evidence. An initially considered gate that only checked the work ID would allow reuse after a work revision changed; the implemented gate also pins the active revision. This protects task scope but not changes to source files after the check. OpenCode itself has not yet been executed, so no productivity or agent discovery claim is made.",
+  "context": {},
+  "id": "X-001",
+  "kind": "experience",
+  "links": [
+    {
+      "revision": 1,
+      "target": "E-1ba490a5b4d04c6e",
+      "type": "derives_from"
+    },
+    {
+      "target": "W-001",
+      "type": "relates_to"
+    },
+    {
+      "target": "W-003",
+      "type": "informs"
+    }
+  ],
+  "recorded_at": "2026-12-01T12:50:16+00:00",
+  "revision": 1,
+  "schema_version": 1,
+  "sources": [
+    "tests/test_kernel.py",
+    "kos/store.py"
+  ],
+  "status": "observed",
+  "tags": [
+    "feedback",
+    "verification",
+    "dogfood"
+  ],
+  "title": "First bootstrap feedback: stale evidence is a real workflow hazard"
+}

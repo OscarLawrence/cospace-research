@@ -1,0 +1,23 @@
+{
+  "author": "bootstrap",
+  "body": "Durable semantic knowledge must outlive particular models and execution systems. Preserve evidence, context, uncertainty, revisions and relationships; treat generated views as projections.",
+  "context": {},
+  "id": "P-001",
+  "kind": "principle",
+  "links": [
+    {
+      "target": "O-001",
+      "type": "supports"
+    }
+  ],
+  "recorded_at": "2026-12-01T12:49:57+00:00",
+  "revision": 1,
+  "schema_version": 1,
+  "sources": [],
+  "status": "reported",
+  "tags": [
+    "architecture",
+    "model-independence"
+  ],
+  "title": "Separate knowledge, intelligence and agency"
+}

@@ -1,0 +1,20 @@
+{
+  "author": "bootstrap",
+  "body": "Create an independent semantic infrastructure for human and artificial intelligence; use this repository as its first real-world development feedback loop.",
+  "context": {},
+  "id": "O-001",
+  "kind": "objective",
+  "links": [],
+  "recorded_at": "2026-12-01T12:49:57+00:00",
+  "revision": 1,
+  "schema_version": 1,
+  "sources": [
+    "User project brief: create a scaffold codebase for KOS and use KOS to build itself"
+  ],
+  "status": "reported",
+  "tags": [
+    "dogfood",
+    "vision"
+  ],
+  "title": "KOS builds itself"
+}

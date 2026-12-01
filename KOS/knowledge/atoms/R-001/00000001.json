@@ -1,0 +1,24 @@
+{
+  "author": "bootstrap",
+  "body": "Agents resume from canonical knowledge rather than chat history. Each work item has acceptance criteria, bounded implementation, independent review, executable evidence and captured learning.",
+  "context": {},
+  "id": "R-001",
+  "kind": "requirement",
+  "links": [
+    {
+      "target": "O-001",
+      "type": "implements"
+    }
+  ],
+  "recorded_at": "2026-12-01T12:49:57+00:00",
+  "revision": 1,
+  "schema_version": 1,
+  "sources": [],
+  "status": "reported",
+  "tags": [
+    "workflow",
+    "opencode",
+    "resumption"
+  ],
+  "title": "Durable agent workflow"
+}

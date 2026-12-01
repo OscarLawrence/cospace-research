@@ -1,0 +1,38 @@
+{
+  "author": "bootstrap",
+  "body": "Choose versioned JSON atom files and a standard-library Python CLI over database infrastructure to minimize startup friction. Git transports and reviews knowledge alongside code. Revisit with measured scale or concurrency constraints.",
+  "context": {
+    "alternatives": [
+      "SQLite canonical store",
+      "graph database",
+      "vector store"
+    ],
+    "tradeoffs": [
+      "lexical retrieval only",
+      "single workspace",
+      "file scan cost"
+    ]
+  },
+  "id": "D-001",
+  "kind": "decision",
+  "links": [
+    {
+      "target": "P-001",
+      "type": "implements"
+    },
+    {
+      "target": "R-001",
+      "type": "implements"
+    }
+  ],
+  "recorded_at": "2026-12-01T12:49:57+00:00",
+  "revision": 1,
+  "schema_version": 1,
+  "sources": [],
+  "status": "reported",
+  "tags": [
+    "storage",
+    "bootstrap"
+  ],
+  "title": "Local Git and JSON bootstrap"
+}

@@ -1,0 +1,30 @@
+{
+  "author": "bootstrap",
+  "body": "Use a primary coordinator with six focused specialists. Serialize canonical writes and overlapping edits; parallelize read-only investigations. Avoid binding to a provider or model.",
+  "context": {},
+  "id": "D-002",
+  "kind": "decision",
+  "links": [
+    {
+      "target": "R-001",
+      "type": "implements"
+    },
+    {
+      "target": "D-001",
+      "type": "depends_on"
+    }
+  ],
+  "recorded_at": "2026-12-01T12:49:57+00:00",
+  "revision": 1,
+  "schema_version": 1,
+  "sources": [
+    "https://opencode.ai/docs/agents/",
+    "https://opencode.ai/docs/commands/"
+  ],
+  "status": "reported",
+  "tags": [
+    "opencode",
+    "agents"
+  ],
+  "title": "OpenCode V2 specialist team"
+}
