@@ -1,0 +1,29 @@
+{
+  "author": "coordinator",
+  "body": "Use uv-managed project environments and uv.lock for the primary development workflow, with locked runs and the Python module entry point. Keep the standard-library runtime and `python3 -m kos` usable without uv or OpenCode. Reject making uv a KOS runtime dependency, and keep the existing setuptools backend rather than introduce new infrastructure. Locking records the resolved project/runtime dependency graph; it does not by itself pin Python, build backend artifacts, caches, system state, or environment variables. A clean offline isolated build may fail when setuptools is absent from the cache; a previously installed project may mask this. Validate uv and portable paths separately, and do not claim independent specialist shell permissions are aligned. Update the versioned verification snapshot to bind the new uv.lock bytes; preserve validation of historical completed evidence. No policy or CI permissions are weakened by this decision.\n",
+  "context": {},
+  "id": "D-009",
+  "kind": "decision",
+  "links": [
+    {
+      "revision": 2,
+      "target": "W-007",
+      "type": "relates_to"
+    },
+    {
+      "revision": 1,
+      "target": "D-001",
+      "type": "relates_to"
+    }
+  ],
+  "recorded_at": "2026-12-01T17:16:55+00:00",
+  "revision": 1,
+  "schema_version": 1,
+  "sources": [
+    "pyproject.toml",
+    "https://docs.astral.sh/uv/concepts/projects/sync/ (accessed 2026-12-01)"
+  ],
+  "status": "reported",
+  "tags": [],
+  "title": "Use uv for development while retaining the portable KOS CLI"
+}

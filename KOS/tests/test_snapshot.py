@@ -88,13 +88,34 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(self.snapshot(), baseline)
         for path in ('kos/new.py', 'tests/new.py', 'benchmarks/scenario.json',
                      'docs/new.md', '.github/workflows/test.yml', '.opencode/commands/new.md',
-                     'Makefile', 'README.md', 'AGENTS.md', 'opencode.json', '.gitignore',
+                     'Makefile', 'uv.lock', 'README.md', 'AGENTS.md', 'opencode.json', '.gitignore',
                      'docs/knowledge/adjacent.md'):
             with self.subTest(path=path):
                 added = self.write(path)
                 self.assertNotEqual(self.snapshot(), baseline)
                 added.unlink()
                 self.assertEqual(self.snapshot(), baseline)
+
+    def test_lockfile_changes_and_removal_invalidate_verification(self):
+        lock = self.write('uv.lock', b'version = 1\n')
+        self.active_work()
+        first = self.verify()
+        self.assertEqual(first.returncode, 0, first.stderr)
+        first_id = json.loads(first.stdout)['id']
+        lock.write_bytes(b'version = 2\n')
+        rejected = self.finish(first_id)
+        self.assertEqual(rejected.returncode, 2)
+        self.assertIn('source snapshot changed', rejected.stderr)
+        second = self.verify()
+        self.assertEqual(second.returncode, 0, second.stderr)
+        lock.unlink()
+        rejected = self.finish(json.loads(second.stdout)['id'])
+        self.assertEqual(rejected.returncode, 2)
+        self.assertIn('source snapshot changed', rejected.stderr)
+        third = self.verify()
+        self.assertEqual(third.returncode, 0, third.stderr)
+        finished = self.finish(json.loads(third.stdout)['id'])
+        self.assertEqual(finished.returncode, 0, finished.stderr)
 
     def test_atom_store_reached_through_external_alias_is_still_excluded(self):
         baseline = self.snapshot()
@@ -109,7 +130,7 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(first.returncode, 0, first.stderr)
         evidence = json.loads(first.stdout)
         checked = evidence['context']['verification']['source_snapshot']
-        self.assertEqual(checked, {'version': 1, 'before': self.snapshot(), 'after': self.snapshot()})
+        self.assertEqual(checked, {'version': 2, 'before': self.snapshot(), 'after': self.snapshot()})
         changed = self.write('tests/untracked.py')
         for rejected in (self.finish(evidence['id']),
                          self.cli('revise', 'W', str(self.write('patch.json', canonical(
@@ -177,6 +198,22 @@ class SnapshotTests(unittest.TestCase):
         historical = {**active, **self.done_patch('E-legacy'), 'revision': 3}
         (self.store.atoms / 'W/00000003.json').write_text(canonical(historical), encoding='utf-8')
         (self.project / 'pyproject.toml').unlink()
+        self.assertEqual(self.store.validate(), {'atoms': 2, 'revisions': 4})
+
+    def test_version_one_evidence_cannot_close_but_history_still_validates(self):
+        active = self.active_work()
+        digest = self.snapshot()
+        self.store.put(atom(
+            'E-v1', 'evidence', 'Verification', 'old output', author='test', status='observed',
+            context={'verification': {'work_id': 'W', 'exit_code': 0,
+                                      'source_snapshot': {'version': 1, 'before': digest, 'after': digest}}},
+            links=[{'type': 'evaluates', 'target': 'W', 'revision': 2}],
+        ), expected_revision=0)
+        refused = self.finish('E-v1')
+        self.assertEqual(refused.returncode, 2)
+        self.assertIn('matching source snapshots', refused.stderr)
+        historical = {**active, **self.done_patch('E-v1'), 'revision': 3}
+        (self.store.atoms / 'W/00000003.json').write_text(canonical(historical), encoding='utf-8')
         self.assertEqual(self.store.validate(), {'atoms': 2, 'revisions': 4})
 
     def test_rejects_in_scope_symlink_special_file_and_scan_error(self):

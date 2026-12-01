@@ -1,0 +1,38 @@
+{
+  "author": "coordinator",
+  "body": "Replayed the reader and unmodified knowledge seed archived from Git d5c785462a14d685b3795e017ddc83aa4a4d3ab2 (paths KOS/kos and KOS/knowledge, relative to Git top-level). Both implementations validated 22 atoms / 28 revisions, returned identical depth-2 W-005 context (9 nodes), and left the seed atom bytes unchanged. The old CLI also validated a disposable enriched v1 fixture and returned its qualifiers unchanged in show, history, and context. It traversed the fixture edge by default; only the new explicit time filter excluded it at the end bound, in both directions. The compatibility check distinguishes readable files from equivalent time-aware behavior; neither this fixture nor the 37 passing tests establish compatibility for arbitrary third-party qualifier keys or rewriting tools. Use the current CLI for time-aware decisions. To replay, extract those two paths from the pinned commit and pass the seed knowledge directory, legacy KOS package parent, and a writable scratch directory to the inline Python captured in the compatibility evidence.",
+  "context": {},
+  "id": "X-006",
+  "kind": "experience",
+  "links": [
+    {
+      "revision": 2,
+      "target": "W-005",
+      "type": "relates_to"
+    },
+    {
+      "revision": 1,
+      "target": "D-007",
+      "type": "relates_to"
+    },
+    {
+      "revision": 1,
+      "target": "E-0525c937d4cf4165",
+      "type": "derives_from"
+    },
+    {
+      "revision": 1,
+      "target": "E-f9d20811bbe949d2",
+      "type": "derives_from"
+    }
+  ],
+  "recorded_at": "2026-12-01T16:59:26+00:00",
+  "revision": 1,
+  "schema_version": 1,
+  "sources": [
+    "Git d5c785462a14d685b3795e017ddc83aa4a4d3ab2:KOS"
+  ],
+  "status": "observed",
+  "tags": [],
+  "title": "Legacy readability does not imply temporal filtering"
+}

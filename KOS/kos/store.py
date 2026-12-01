@@ -14,6 +14,11 @@ RELATIONS = frozenset('supports contradicts depends_on relates_to derives_from i
 WORK_STATES = frozenset('ready active blocked done'.split())
 ID = re.compile(r'[A-Za-z0-9][A-Za-z0-9_-]{0,95}\Z')
 SHA256 = re.compile(r'[0-9a-f]{64}\Z')
+RELATION_TIMESTAMP = re.compile(
+    r'[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}'
+    r'(?:\.[0-9]{1,6})?(?:Z|[+-](?:[01][0-9]|2[0-3]):[0-5][0-9])'
+)
+CONTROL_RELATIONS = frozenset({'depends_on', 'evaluates', 'derives_from'})
 
 class KosError(ValueError):
     pass
@@ -31,6 +36,44 @@ def check_id(value):
 
 def nonempty(x):
     return isinstance(x, str) and bool(x.strip())
+
+def _relation_timestamp(value, field):
+    if isinstance(value, str) and RELATION_TIMESTAMP.fullmatch(value):
+        try:
+            return datetime.fromisoformat(value)
+        except ValueError:
+            pass
+    raise KosError(f'{field} requires an offset-aware timestamp (YYYY-MM-DDTHH:MM:SS[.fraction]Z or ±HH:MM offset)')
+
+def _validate_qualifiers(link):
+    q = link['qualifiers']
+    if not isinstance(q, dict) or not q or q.keys() - {'sources', 'context', 'validity'}:
+        raise KosError('link qualifiers must be a nonempty object containing only sources, context, or validity')
+    if 'sources' in q and (not isinstance(q['sources'], list) or not all(nonempty(x) for x in q['sources'])):
+        raise KosError('link qualifier sources must be a list of nonempty strings')
+    if 'context' in q and not isinstance(q['context'], dict):
+        raise KosError('link qualifier context must be an object')
+    if 'validity' not in q:
+        return
+    if link['type'] in CONTROL_RELATIONS:
+        raise KosError(f"{link['type']} links cannot have validity")
+    v = q['validity']
+    if not isinstance(v, dict) or not v or v.keys() - {'from', 'until'}:
+        raise KosError('link validity must be a nonempty object containing only from or until')
+    start = _relation_timestamp(v['from'], 'link validity.from') if 'from' in v else None
+    end = _relation_timestamp(v['until'], 'link validity.until') if 'until' in v else None
+    # Compare aware datetimes directly, even when converting to UTC would overflow.
+    if start is not None and end is not None and start >= end:
+        raise KosError('link validity requires from to precede until')
+
+def _matches_at(link, at):
+    if at is None:
+        return True
+    validity = link.get('qualifiers', {}).get('validity', {})
+    return (
+        ('from' not in validity or _relation_timestamp(validity['from'], 'link validity.from') <= at)
+        and ('until' not in validity or at < _relation_timestamp(validity['until'], 'link validity.until'))
+    )
 
 def validate_atom(a):
     if not isinstance(a, dict):
@@ -65,6 +108,8 @@ def validate_atom(a):
             raise KosError('self links are not allowed')
         if 'revision' in link and (type(link['revision']) is not int or link['revision'] < 1):
             raise KosError('link revision must be positive')
+        if 'qualifiers' in link:
+            _validate_qualifiers(link)
     if a['status'] == 'verified' and not a['sources'] and not any(l['type']=='derives_from' for l in a['links']):
         raise KosError('verified requires a source or derivation; validation is not proof')
     if a['kind'] == 'work':
@@ -220,18 +265,32 @@ class Store:
             if not terms or score: matches.append((score,a))
         return [a for _,a in sorted(matches,key=lambda p:(-p[0],p[1]['id']))[:limit]]
 
-    def context(self, id, depth=1, limit=30):
+    def context(self, id, depth=1, limit=30, *, revision=None, at=None):
         if not 0 <= depth <= 4 or limit < 1: raise KosError('depth 0..4 and positive limit required')
-        all_atoms=self.all(); q=[(self.get(id),0)]; seen=set(); result=[]
+        instant = _relation_timestamp(at, 'at') if at is not None else None
+        check_id(id)
+        all_atoms = self.all()
+        latest_revisions = {a['id']: a['revision'] for a in all_atoms}
+
+        def target_revision(link):
+            return link.get('revision', latest_revisions.get(link['target']))
+
+        if revision is None:
+            revision = latest_revisions.get(id)
+        q=[(self.get(id, revision),0)]
+        seen=set(); result=[]
         while q and len(result)<limit:
             a,d=q.pop(0); key=(a['id'],a['revision'])
             if key in seen: continue
             seen.add(key); result.append({'distance':d,'atom':a})
             if d>=depth: continue
             for l in a['links']:
-                q.append((self.get(l['target'],l.get('revision')),d+1))
+                if _matches_at(l, instant):
+                    q.append((self.get(l['target'],target_revision(l)),d+1))
             for b in all_atoms:
-                if any(l['target']==a['id'] and l.get('revision',a['revision'])==a['revision'] for l in b['links']): q.append((b,d+1))
+                if any(l['target'] == a['id'] and target_revision(l) == a['revision']
+                       and _matches_at(l, instant) for l in b['links']):
+                    q.append((b,d+1))
         return {'root':id,'nodes':result,'truncated':any((a['id'],a['revision']) not in seen for a,_ in q)}
 
     def backlog(self):

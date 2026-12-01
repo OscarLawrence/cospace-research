@@ -5,9 +5,9 @@ import stat
 from fnmatch import fnmatchcase
 from pathlib import Path
 
-VERSION = 1
+VERSION = 2
 DIRECTORIES = ('kos', 'tests', 'benchmarks', 'docs', '.github', '.opencode')
-FILES = ('Makefile', 'pyproject.toml', 'README.md', 'AGENTS.md', 'opencode.json', '.gitignore')
+FILES = ('Makefile', 'pyproject.toml', 'uv.lock', 'README.md', 'AGENTS.md', 'opencode.json', '.gitignore')
 MARKERS = {'kos/__main__.py', 'pyproject.toml'}
 GENERATED = (
     '.git', '__pycache__', '*.py[cod]', '.venv', 'venv', '*.egg-info',

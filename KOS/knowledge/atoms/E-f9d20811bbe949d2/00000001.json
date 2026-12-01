@@ -1,0 +1,45 @@
+{
+  "author": "coordinator",
+  "body": "\n[stderr]\ntest_add_compatibility (test_create.CreateTests.test_add_compatibility) ... ok\ntest_body_file_and_stdin_preserve_utf8_and_line_endings (test_create.CreateTests.test_body_file_and_stdin_preserve_utf8_and_line_endings) ... ok\ntest_defaults (test_create.CreateTests.test_defaults) ... ok\ntest_duplicate_hint_is_bounded_sorted_and_latest_only (test_create.CreateTests.test_duplicate_hint_is_bounded_sorted_and_latest_only) ... ok\ntest_explicit_provenance_roundtrip_with_pinned_and_unpinned_links (test_create.CreateTests.test_explicit_provenance_roundtrip_with_pinned_and_unpinned_links) ... ok\ntest_invalid_body_and_missing_author (test_create.CreateTests.test_invalid_body_and_missing_author) ... ok\ntest_invalids_have_no_changes_or_duplicate_hint (test_create.CreateTests.test_invalids_have_no_changes_or_duplicate_hint) ... ok\ntest_rejects_bad_context_even_when_falsy (test_create.CreateTests.test_rejects_bad_context_even_when_falsy) ... ok\ntest_work_gates (test_create.CreateTests.test_work_gates) ... ok\ntest_bad_links_and_path (test_kernel.KernelTests.test_bad_links_and_path) ... ok\ntest_context_limit_cycle (test_kernel.KernelTests.test_context_limit_cycle) ... ok\ntest_dependency (test_kernel.KernelTests.test_dependency) ... ok\ntest_graph_pinned_and_reverse (test_kernel.KernelTests.test_graph_pinned_and_reverse) ... ok\ntest_no_direct_completion (test_kernel.KernelTests.test_no_direct_completion) ... ok\ntest_revision_and_conflict (test_kernel.KernelTests.test_revision_and_conflict) ... ok\ntest_search_and_limit (test_kernel.KernelTests.test_search_and_limit) ... ok\ntest_stale_evidence (test_kernel.KernelTests.test_stale_evidence) ... ok\ntest_work_evidence_loop (test_kernel.KernelTests.test_work_evidence_loop) ... ok\ntest_bad_qualifiers_are_not_published (test_relationships.RelationshipTests.test_bad_qualifiers_are_not_published) ... ok\ntest_compare_boundary_instants_without_utc_overflow (test_relationships.RelationshipTests.test_compare_boundary_instants_without_utc_overflow) ... ok\ntest_context_cli_accepts_revision_and_at (test_relationships.RelationshipTests.test_context_cli_accepts_revision_and_at) ... ok\ntest_control_links_and_reference_checks_are_time_independent (test_relationships.RelationshipTests.test_control_links_and_reference_checks_are_time_independent) ... ok\ntest_filters_in_both_directions_without_merging_claims (test_relationships.RelationshipTests.test_filters_in_both_directions_without_merging_claims) ... ok\ntest_historical_root_uses_exact_pins_and_only_latest_sources (test_relationships.RelationshipTests.test_historical_root_uses_exact_pins_and_only_latest_sources) ... ok\ntest_json_round_trip_and_revise_preserve_historical_bytes (test_relationships.RelationshipTests.test_json_round_trip_and_revise_preserve_historical_bytes) ... ok\ntest_atom_store_reached_through_external_alias_is_still_excluded (test_snapshot.SnapshotTests.test_atom_store_reached_through_external_alias_is_still_excluded) ... ok\ntest_digest_reproducibility_and_exact_manifest (test_snapshot.SnapshotTests.test_digest_reproducibility_and_exact_manifest) ... ok\ntest_drift_keeps_actual_exit_and_cannot_close_even_after_restore (test_snapshot.SnapshotTests.test_drift_keeps_actual_exit_and_cannot_close_even_after_restore) ... ok\ntest_inclusions_and_exclusions (test_snapshot.SnapshotTests.test_inclusions_and_exclusions) ... ok\ntest_legacy_evidence_cannot_close_but_history_still_validates (test_snapshot.SnapshotTests.test_legacy_evidence_cannot_close_but_history_still_validates) ... ok\ntest_post_scan_failure_records_nonclosing_evidence (test_snapshot.SnapshotTests.test_post_scan_failure_records_nonclosing_evidence) ... ok\ntest_pre_scan_failure_does_not_run_command_or_write_evidence (test_snapshot.SnapshotTests.test_pre_scan_failure_does_not_run_command_or_write_evidence) ... ok\ntest_rejects_in_scope_symlink_special_file_and_scan_error (test_snapshot.SnapshotTests.test_rejects_in_scope_symlink_special_file_and_scan_error) ... ok\ntest_stale_finish_and_revise_then_reverify (test_snapshot.SnapshotTests.test_stale_finish_and_revise_then_reverify) ... ok\ntest_coverage_counts_only_the_exact_revision_inside_budget (test_w002.BenchmarkTests.test_coverage_counts_only_the_exact_revision_inside_budget) ... ok\ntest_incomplete_corpus_and_subprocess_failures_are_clear (test_w002.BenchmarkTests.test_incomplete_corpus_and_subprocess_failures_are_clear) ... ok\ntest_replay_preserves_rankings_identity_and_snapshot (test_w002.BenchmarkTests.test_replay_preserves_rankings_identity_and_snapshot) ... ok\n\n----------------------------------------------------------------------\nRan 37 tests in 10.064s\n\nOK\n",
+  "context": {
+    "verification": {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "output_bytes": 4635,
+      "output_sha256": "a23c6965718414c2d911754b70369815615d8620810bffec3f892311264d2dd8",
+      "source_snapshot": {
+        "after": "2e7cbd16a0d87fdab7f48d44d8473c08647b4d48ef8849f71fd593daf32503c1",
+        "before": "2e7cbd16a0d87fdab7f48d44d8473c08647b4d48ef8849f71fd593daf32503c1",
+        "version": 1
+      },
+      "truncated": false,
+      "work_id": "W-005"
+    }
+  },
+  "id": "E-f9d20811bbe949d2",
+  "kind": "evidence",
+  "links": [
+    {
+      "revision": 2,
+      "target": "W-005",
+      "type": "evaluates"
+    }
+  ],
+  "recorded_at": "2026-12-01T16:59:02+00:00",
+  "revision": 1,
+  "schema_version": 1,
+  "sources": [
+    "local subprocess execution"
+  ],
+  "status": "observed",
+  "tags": [],
+  "title": "Verification of W-005"
+}

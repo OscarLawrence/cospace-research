@@ -1,0 +1,40 @@
+{
+  "author": "coordinator",
+  "body": "Add a flag-driven create command for an initial atom while retaining full-JSON add unchanged. Generate managed fields and conservative defaults, require explicit author and any provenance supplied by the caller, and publish via the same revision and link validation. New work starts ready; command-backed evidence still comes from verify. Use at most three same-kind, normalized-title matches of current atoms as stderr advice, never as a uniqueness rule. Do not introduce a schema migration, index, or provider dependency. Revisit broader duplicate discovery only if measured friction warrants it.",
+  "context": {
+    "alternatives": [
+      "interactive wizard (stateful and less scriptable)",
+      "short-form JSON (still assemble a document)",
+      "fill fields in add (changes the existing full-JSON contract)"
+    ],
+    "assumptions": [
+      "small trusted local store",
+      "title is a useful exact-match hint, not semantic identity"
+    ]
+  },
+  "id": "D-006",
+  "kind": "decision",
+  "links": [
+    {
+      "revision": 2,
+      "target": "W-004",
+      "type": "informs"
+    },
+    {
+      "revision": 1,
+      "target": "D-001",
+      "type": "relates_to"
+    }
+  ],
+  "recorded_at": "2026-12-01T16:17:47+00:00",
+  "revision": 1,
+  "schema_version": 1,
+  "sources": [],
+  "status": "reported",
+  "tags": [
+    "cli",
+    "authoring",
+    "dogfood"
+  ],
+  "title": "Guide atom creation through the existing JSON store"
+}

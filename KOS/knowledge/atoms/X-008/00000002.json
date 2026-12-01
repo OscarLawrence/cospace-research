@@ -1,0 +1,47 @@
+{
+  "author": "coordinator",
+  "body": "Adopting uv for development did not make every environment claim reproducible from the lockfile alone. Observed with uv 0.5.9: uv.lock contains the editable project and no third-party runtime dependencies, but it does not lock the build requirement setuptools>=61 or the Python interpreter. A first full editable sync with an empty cache failed because setuptools>=61 was unavailable offline; the same sync succeeded with a warm cache, and the clean uncached build is still unproven. In this version `uv run --locked -- kos ...` tries to execute the source directory as a script and fails with a relative-import error; `uv run --locked -- python -m kos ...` and `.venv/bin/kos` work. Docs recommend the module form.\n\nCoverage is split deliberately: `make check` stays portable (`python3`) so the existing CI still passes without provisioning uv, while `make check-uv` is the primary uv path. Consequently CI does not exercise the primary uv workflow, and AGENTS.md plus specialist allowlists still name `python`, which can be absent here (`python3` works). Snapshot schema v2 now includes uv.lock, so version-1 evidence remains readable but cannot close new work.\n\nIndependent kos-reviewer session ses_dcd5f8d6effey2KSifZ70sJa6P passed the implementation with no requested code changes and confirmed the prior CI/make P1 was resolved. It left nonblocking low findings: uv 0.5.9 is not cited in README/docs, README can read as requiring uv even though the portable path does not, tests/test_uv_workflow.py inherits MAKEFLAGS/MFLAGS so `make -s check` could disturb its assertions, and there is no fake-success uv test pinning that `check-uv` runs both test and validate. These were not changed, to keep the reviewed snapshot stable.\n\nA second independent kos-reviewer session ses_dcd5a2531ffe1cnr2fapL2SyC5 also passed with no blocking findings and confirmed the P1 fix. It flagged a consistency tension: AGENTS.md:9 still says the usual gate is `make check`, but `check` is now the portable path, so the documented usual gate does not exercise uv; and tests/test_uv_workflow.py has no negative test proving a failing portable `test-python`/`validate-python` propagates. It also repeated F1/F3/F5/F6. AGENTS.md and CI are policy files and were left unchanged without human approval.\n",
+  "context": {},
+  "id": "X-008",
+  "kind": "experience",
+  "links": [
+    {
+      "revision": 2,
+      "target": "W-007",
+      "type": "relates_to"
+    },
+    {
+      "revision": 1,
+      "target": "D-009",
+      "type": "informs"
+    },
+    {
+      "revision": 1,
+      "target": "E-0fd0d8ea751f4dfca345371852322e21",
+      "type": "derives_from"
+    },
+    {
+      "revision": 1,
+      "target": "E-57a9d4f3f6ae4256",
+      "type": "derives_from"
+    },
+    {
+      "revision": 1,
+      "target": "E-bf0a07244530449e",
+      "type": "derives_from"
+    }
+  ],
+  "recorded_at": "2026-12-01T17:32:57+00:00",
+  "revision": 2,
+  "schema_version": 1,
+  "sources": [
+    "Makefile",
+    "README.md",
+    "uv.lock",
+    "tests/test_uv_workflow.py",
+    ".github/workflows/check.yml"
+  ],
+  "status": "observed",
+  "tags": [],
+  "title": "uv adoption leaves build bootstrap and CI coverage partly unproven"
+}

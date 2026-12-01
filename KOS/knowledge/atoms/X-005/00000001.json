@@ -1,0 +1,53 @@
+{
+  "author": "coordinator",
+  "body": "The original environment blocker did not apply to the live OpenCode V2 CLI session. Project-scoped API discovery confirmed all seven configured agents and all five commands. Omitting the location parameter selected the server default instead of the KOS directory; the passing probe passes the KOS directory explicitly and asserts the returned location.\n\nThe coordinator assigned kos-reviewer a bounded, read-only review of W-001@4. The reviewer returned PASS with no changes required, after inspecting the scaffold, prompts, kernel closure gates, tests, and coordinator evidence. The reviewer executed no commands and made no edits. The earlier W-004 specialist interactions are also recorded in X-004@1. These are observed interactions, not proof that every discovered slash command executes correctly or that all permission rules are enforced.\n\nNonblocking follow-ups from the review: refresh stale README onboarding; distinguish historical validation from publication-time lifecycle checks and consider direct blank review/feedback tests; exercise permission enforcement separately if needed. No source or policy changes were made for this smoke test.\n",
+  "context": {
+    "discovered": {
+      "agents": 7,
+      "commands": 5
+    },
+    "independent_review": {
+      "agent": "kos-reviewer",
+      "result": "pass (static, read-only; no blocking findings)",
+      "session": "ses_dcd8765a2ffekTm8gMo1RU0wsY"
+    },
+    "opencode": "2.4.3"
+  },
+  "id": "X-005",
+  "kind": "experience",
+  "links": [
+    {
+      "revision": 4,
+      "target": "W-001",
+      "type": "relates_to"
+    },
+    {
+      "revision": 1,
+      "target": "X-004",
+      "type": "relates_to"
+    },
+    {
+      "revision": 1,
+      "target": "E-6b9d19ca504b406d",
+      "type": "derives_from"
+    },
+    {
+      "revision": 1,
+      "target": "E-2a16250f51774278",
+      "type": "derives_from"
+    }
+  ],
+  "recorded_at": "2026-12-01T16:39:32+00:00",
+  "revision": 1,
+  "schema_version": 1,
+  "sources": [
+    "opencode.json",
+    ".opencode/agents/kos-reviewer.md"
+  ],
+  "status": "observed",
+  "tags": [
+    "dogfood",
+    "opencode"
+  ],
+  "title": "OpenCode V2 bootstrap works in the live KOS project"
+}

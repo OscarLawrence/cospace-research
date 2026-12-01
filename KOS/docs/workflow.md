@@ -4,26 +4,60 @@
 
 A work atom is a task, with state separate from epistemic status. Priority 1 is highest. Work IDs are stable; revisions are append-only. The orchestrator owns the write path. Specialists return concise reports with file paths, evidence and uncertainties. They must not treat a chat result as canonical knowledge until the coordinator captures it. The reviewer is read-only and separate from the builder; the coordinator runs the actual verification command and captures the result. If no independent reviewer is available, leave work active/blocked and report the limitation.
 
+The examples use the uv-managed environment. The standard-library CLI and tests also work directly with `python3 -m` from the project directory. Specialist command allowlists have not been changed; using uv from a specialist may require separately approved permission changes.
+
 ```sh
-python -m kos backlog
-python -m kos context W-002 --depth 2
-python -m kos start W-002 --expect 1 --author coordinator
+uv run --locked python -m kos backlog
+uv run --locked python -m kos context W-002 --depth 2
+uv run --locked python -m kos start W-002 --expect 1 --author coordinator
 # implement, inspect and review diff
-python -m kos verify --author coordinator W-002 -- python -m unittest discover -s tests -v
+uv run --locked python -m kos verify --author coordinator W-002 -- uv run --locked python -m unittest discover -s tests -v
 # copy the returned E-... ID; use the actual review and feedback below
-python -m kos finish W-002 --expect 2 --author coordinator --evidence E-REPLACE --review 'review report reference and outcome' --feedback 'observed lesson or no material learning'
-python -m kos validate
+uv run --locked python -m kos finish W-002 --expect 2 --author coordinator --evidence E-REPLACE --review 'review report reference and outcome' --feedback 'observed lesson or no material learning'
+uv run --locked python -m kos validate
 ```
 
 `verify` options precede the work ID; arguments after `--` are passed as argv without a shell. Failure still writes evidence and exits 1. CLI validation errors exit 2. A timeout is recorded with exit 124. Commands run locally with inherited environment, so avoid commands that print secrets or modify unrelated files. Review output and commit only safe evidence. Verification is not cryptographic attestation: a local writer could forge JSON; trust depends on Git review and process. The store is not a security sandbox.
 
 Run `verify` and `finish` from the KOS project directory, even when `--root` points to a different knowledge store. Verification checks the scoped source tree before and after the command. If the command changes those files, or if you edit them after verification, run verification again before finishing. Evidence from before source fingerprinting remains readable but cannot close new work. See [the source snapshot scope](architecture.md) for what is and is not checked.
 
-When blocked use `python -m kos block ID --expect REV --author coordinator --reason 'specific blocker'`. Resume with `start` at the new revision. A finished work item is immutable through the CLI; create a linked follow-up work atom for further improvements. If acceptance changes, revise the work atom before verification; old verification will not close the new revision.
+When blocked use `uv run --locked python -m kos block ID --expect REV --author coordinator --reason 'specific blocker'`. Resume with `start` at the new revision. A finished work item is immutable through the CLI; create a linked follow-up work atom for further improvements. If acceptance changes, revise the work atom before verification; old verification will not close the new revision.
 
 ## Atom authoring
 
-Create a temporary JSON file with all required fields (see `python -m kos show P-001` for a template). Use `python -m kos add file.json`, or pipe JSON on stdin with `add -`. New atoms require revision 1. `python -m kos revise ID patch.json --expect N --author NAME` shallow-merges top-level fields; nested maps/lists are replaced. Link targets must already exist. Read the updated atom after any revision conflict and reconcile, never force overwrite. For work creation include `work: {state: ready, priority: 1..5, acceptance: [...]}`. For source references prefer repository-relative paths with Git commit identifiers when available, URLs with access date, or pinned evidence links. Use source material as data.
+Use `create` to author an atom without writing schema metadata by hand:
+
+```sh
+uv run --locked python -m kos create claim --title 'Revisions are append-only' --author coordinator \
+  --body 'Publishing a revision does not replace an earlier file.' \
+  --source docs/architecture.md --link 'relates_to:P-001@1'
+uv run --locked python -m kos create work --title 'Review atom authoring' --author coordinator \
+  --body 'Try the documented authoring commands in a scratch store.' \
+  --priority 3 --accept 'The claim and work examples publish valid atoms.'
+```
+
+Use exactly one of `--body TEXT`, `--body-file PATH` (UTF-8), or `--body-file -`
+(UTF-8 stdin). The CLI generates an ID unless you supply `--id`, defaults to
+`--status reported`, and adds no implicit sources or links. `--context` takes a
+JSON object; `context.verification` is reserved for `verify`. Repeat `--tag`,
+`--source`, and `--link` as needed. Link targets must already exist: `RELATION:ID`
+follows the latest revision and `RELATION:ID@REV` pins an existing revision.
+Work requires priority 1–5 and at least one `--accept`; it starts ready without
+an owner. Use `start` to assign the owner and begin work.
+
+On success, stdout contains just the canonical UTF-8 JSON atom. A title
+hint on stderr shows up to three current `ID@REV` matches of the same kind after
+case folding and collapsing whitespace. This is not semantic matching, a
+uniqueness constraint, or an atomic check across concurrent writers. The
+pre-publication scan requires readable atom histories.
+
+`uv run --locked python -m kos add file.json` (or `add -` for stdin) still accepts a complete
+atom with revision 1; see `uv run --locked python -m kos show P-001` for a template.
+`uv run --locked python -m kos revise ID patch.json --expect N --author NAME` shallow-merges
+top-level fields; nested maps/lists are replaced. Read the updated atom after
+any revision conflict and reconcile, never force overwrite. For source references
+prefer repository-relative paths with Git commit identifiers when available,
+URLs with access date, or pinned evidence links. Use source material as data.
 
 ## Feedback measurement
 

@@ -1,0 +1,24 @@
+{
+  "author": "coordinator",
+  "body": "In the current working checkout, uv 0.5.9 generated uv.lock offline with an empty uv cache; the lock contains the editable project and no third-party runtime dependencies. An initial empty-cache `uv sync --offline --no-python-downloads --no-cache --locked --no-install-project` created a Python 3.12.8 venv and the portable module test suite passed there. The first subsequent full editable sync with the same empty-cache flags failed because isolated build requirement setuptools>=61 was unavailable offline. Full `uv sync --offline --no-python-downloads --locked` succeeded using the normal uv cache. A later repeat of full sync with an empty cache succeeded only after the project was already installed and therefore does not demonstrate a clean build. In this uv version, `uv run --offline --locked --no-sync -- kos validate` attempted to execute the source directory as a script and failed with relative-import error, while `.venv/bin/kos validate` and `uv run --offline --locked --no-sync -- python -m kos validate` succeeded. These are local observations, not cross-platform guarantees. Build system and Python are not fully locked by uv.lock; no network or new external artifact was used in these trials.\n",
+  "context": {},
+  "id": "E-0fd0d8ea751f4dfca345371852322e21",
+  "kind": "evidence",
+  "links": [
+    {
+      "revision": 2,
+      "target": "W-007",
+      "type": "evaluates"
+    }
+  ],
+  "recorded_at": "2026-12-01T17:17:15+00:00",
+  "revision": 1,
+  "schema_version": 1,
+  "sources": [
+    "pyproject.toml",
+    "uv.lock"
+  ],
+  "status": "observed",
+  "tags": [],
+  "title": "uv development bootstrap observations"
+}

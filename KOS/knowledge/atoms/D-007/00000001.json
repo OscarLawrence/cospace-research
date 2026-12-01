@@ -1,0 +1,33 @@
+{
+  "author": "coordinator",
+  "body": "Keep schema_version 1 and attach an optional nonempty qualifiers object to a link owned by its source atom revision. Optional sources are nonblank citation strings (opaque, not proof); context is a JSON object; validity is a nonempty object with from and/or until. Omitted endpoints are open. Bounds and query time are explicit offset-aware timestamps (YYYY-MM-DDTHH:MM:SS[.fraction] with 1–6 fractional digits if present, followed by Z or ±HH:MM); compare instants in a half-open [from, until) interval and reject empty or reversed intervals. A missing interval is unspecified and traversable, not proof of timeless validity. Control links depends_on, evaluates, and derives_from cannot have validity; reference and workflow checks remain time-independent. Context optionally filters traversal in both directions at an explicit instant, never changes returned atom payloads, and never reconstructs recorded history. Context may root at a historical revision; outgoing links come from the visited revision and incoming sources from current revisions. Pins resolve exactly; floating links resolve to the latest target in either direction, correcting the old historical backlink asymmetry. Preserve separate assertions even when endpoints match. Use JSON add/revise for enrichment; create --link remains shorthand. No rewrite of the seed or history. Legacy KOS v1 readers can load and preserve metadata in read output but ignore it in traversal; old tools rebuilding links can drop it. Inspect third-party v1 stores for collisions with the reserved qualifier key before adoption. Consider schema v2 only if ignoring qualifiers must be a hard error; separate relationship atoms would require duplicated edges or another traversal model.",
+  "context": {},
+  "id": "D-007",
+  "kind": "decision",
+  "links": [
+    {
+      "revision": 2,
+      "target": "W-005",
+      "type": "informs"
+    },
+    {
+      "revision": 1,
+      "target": "P-001",
+      "type": "implements"
+    },
+    {
+      "revision": 1,
+      "target": "D-001",
+      "type": "relates_to"
+    }
+  ],
+  "recorded_at": "2026-12-01T16:47:55+00:00",
+  "revision": 1,
+  "schema_version": 1,
+  "sources": [
+    "docs/architecture.md"
+  ],
+  "status": "reported",
+  "tags": [],
+  "title": "Qualify links in place without a v1 schema migration"
+}

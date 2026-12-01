@@ -1,0 +1,59 @@
+{
+  "author": "coordinator",
+  "body": "The Python 3.12.3 scripted replay ran clean creation, invalid-pin repair, and a seeded duplicate in both arm orders with fresh, matched disposable stores. The same nine content and provenance fields survived readback. Raw add also required ID, schema version, revision and timestamp; create supplied all four automatically. Clean creation took one submission in each arm. Both rejected the bad pin without writing, then published after a one-field correction. The duplicate case used search then add (two calls) versus one create call, but search informs a decision before publication while create warns only after the write. Use search first when deciding whether to publish a possible duplicate. The title hint is narrow and scans existing histories. This one synthetic task measures scripted fields and calls, not human time, productivity or semantic duplicate quality.\n\nIndependent review passed. Nonblocking notes: repeated JSON context keys use the parser's last value, and an unreadable-history regression would be useful. No policy or store changes were needed.\n",
+  "context": {
+    "comparison": {
+      "explicit_fields_per_submission": {
+        "add": 13,
+        "create": 9
+      },
+      "managed_fields_per_submission": {
+        "add": 4,
+        "create": 0
+      },
+      "paired_trials": 6
+    },
+    "independent_review": {
+      "agent": "kos-reviewer",
+      "result": "pass (two static phases; no blocking findings)",
+      "session": "ses_dcd992778ffePWgfXouECGyYYF"
+    }
+  },
+  "id": "X-004",
+  "kind": "experience",
+  "links": [
+    {
+      "revision": 2,
+      "target": "W-004",
+      "type": "relates_to"
+    },
+    {
+      "revision": 1,
+      "target": "D-006",
+      "type": "relates_to"
+    },
+    {
+      "revision": 1,
+      "target": "E-da8c7f8e6719435a",
+      "type": "derives_from"
+    },
+    {
+      "revision": 1,
+      "target": "E-075d91192ef94c35",
+      "type": "derives_from"
+    }
+  ],
+  "recorded_at": "2026-12-01T16:32:47+00:00",
+  "revision": 1,
+  "schema_version": 1,
+  "sources": [
+    "benchmarks/w004.py",
+    "tests/test_create.py"
+  ],
+  "status": "observed",
+  "tags": [
+    "feedback",
+    "authoring"
+  ],
+  "title": "Guided authoring removes managed field entry, not duplicate decisions"
+}

@@ -1,0 +1,37 @@
+{
+  "author": "coordinator",
+  "body": "Extend semantic relationships with provenance and explicit validity intervals without breaking v1 readers; propose migration policy.",
+  "context": {},
+  "id": "W-005",
+  "kind": "work",
+  "links": [
+    {
+      "target": "W-002",
+      "type": "depends_on"
+    },
+    {
+      "target": "P-001",
+      "type": "implements"
+    }
+  ],
+  "recorded_at": "2026-12-01T16:42:07+00:00",
+  "revision": 2,
+  "schema_version": 1,
+  "sources": [],
+  "status": "reported",
+  "tags": [
+    "backlog",
+    "dogfood"
+  ],
+  "title": "Typed relationships and temporal context",
+  "work": {
+    "acceptance": [
+      "Decision atom specifies semantics and compatibility",
+      "Tests cover contextual and revision-aware relationships",
+      "Existing seed store migrates or remains readable"
+    ],
+    "owner": "coordinator",
+    "priority": 4,
+    "state": "active"
+  }
+}

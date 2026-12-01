@@ -7,6 +7,7 @@ import subprocess
 import sys
 import uuid
 from pathlib import Path
+from .create import add_create_parser, create
 from .store import Store, KosError, atom, canonical, KINDS
 from .snapshot import VERSION as SNAPSHOT_VERSION
 
@@ -16,10 +17,13 @@ def parser():
     s.add_parser('validate'); s.add_parser('backlog')
     for name in ('show','history','context'):
         x=s.add_parser(name); x.add_argument('id')
-        if name=='show': x.add_argument('--revision',type=int)
-        if name=='context': x.add_argument('--depth',type=int,default=1); x.add_argument('--limit',type=int,default=30)
+        if name in ('show','context'): x.add_argument('--revision',type=int)
+        if name=='context':
+            x.add_argument('--depth',type=int,default=1); x.add_argument('--limit',type=int,default=30)
+            x.add_argument('--at',help='filter links by validity at an explicit offset-aware timestamp')
     x=s.add_parser('search'); x.add_argument('query',nargs='?',default=''); x.add_argument('--kind',choices=sorted(KINDS)); x.add_argument('--limit',type=int,default=20)
     x=s.add_parser('add'); x.add_argument('file',help='complete atom JSON or - for stdin')
+    add_create_parser(s)
     x=s.add_parser('revise'); x.add_argument('id'); x.add_argument('file',help='JSON merge at top level; replace nested objects'); x.add_argument('--expect',required=True,type=int); x.add_argument('--author',required=True)
     for name in ('start','block','finish'):
         x=s.add_parser(name); x.add_argument('id'); x.add_argument('--expect',required=True,type=int); x.add_argument('--author',required=True)
@@ -38,9 +42,10 @@ def run(args):
     if cmd=='backlog': return st.backlog(),0
     if cmd=='show': return st.get(args.id,args.revision),0
     if cmd=='history': return st.history(args.id),0
-    if cmd=='context': return st.context(args.id,args.depth,args.limit),0
+    if cmd=='context': return st.context(args.id,args.depth,args.limit,revision=args.revision,at=args.at),0
     if cmd=='search': return st.search(args.query,args.kind,args.limit),0
     if cmd=='add': return st.put(read_json(args.file),expected_revision=0),0
+    if cmd=='create': return create(st,args),0
     if cmd=='revise': return st.revise(args.id,read_json(args.file),expected_revision=args.expect,author=args.author),0
     a=st.get(args.id)
     if a['kind']!='work': raise KosError('expected a work atom')
@@ -91,7 +96,13 @@ def run(args):
 
 def main():
     try:
-        obj,code=run(parser().parse_args()); print(canonical(obj),end=''); return code
+        args=parser().parse_args()
+        obj,code=run(args)
+        if args.cmd=='create':
+            sys.stdout.buffer.write(canonical(obj).encode('utf-8'))
+        else:
+            print(canonical(obj),end='')
+        return code
     except (KosError,OSError,ValueError,TypeError,KeyError) as e:
         print(f'kos: {e}',file=sys.stderr); return 2
 

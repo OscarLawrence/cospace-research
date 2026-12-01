@@ -1,0 +1,48 @@
+{
+  "author": "coordinator",
+  "body": "Implement kernel and OpenCode scaffold; verify local kernel; independently review and exercise a real OpenCode session before closing.",
+  "context": {},
+  "id": "W-001",
+  "kind": "work",
+  "links": [
+    {
+      "target": "R-001",
+      "type": "implements"
+    },
+    {
+      "target": "R-002",
+      "type": "implements"
+    },
+    {
+      "target": "D-002",
+      "type": "depends_on"
+    },
+    {
+      "revision": 1,
+      "target": "E-2a16250f51774278",
+      "type": "evaluates"
+    }
+  ],
+  "recorded_at": "2026-12-01T16:39:32+00:00",
+  "revision": 5,
+  "schema_version": 1,
+  "sources": [],
+  "status": "reported",
+  "tags": [
+    "backlog",
+    "dogfood"
+  ],
+  "title": "Bootstrap and live agent smoke test",
+  "work": {
+    "acceptance": [
+      "Kernel tests and store validation pass",
+      "OpenCode V2 discovers all seven agents and five commands",
+      "Independent review report is recorded and first bounded agent interaction is observed"
+    ],
+    "feedback": "X-005@1 records the bounded live review and E-6b9d19ca504b406d@1 discovery: all seven agents and five commands, with explicit project location. Discovery is not command or permission enforcement coverage.",
+    "owner": "coordinator",
+    "priority": 2,
+    "review": "Independent kos-reviewer PASS, no blockers (ses_dcd8765a2ffekTm8gMo1RU0wsY); scope, findings and limits in X-005@1.",
+    "state": "done"
+  }
+}

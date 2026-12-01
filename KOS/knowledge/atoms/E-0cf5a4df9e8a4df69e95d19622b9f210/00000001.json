@@ -1,0 +1,25 @@
+{
+  "author": "coordinator",
+  "body": "OpenCode v2.4.3, Python 3.12.3, current working checkout (not a frozen seed). Coordinator used the OpenCode shell tool. The documented `python -m kos validate` initially failed with `python: command not found`. Coordinator used `python3` to validate, read backlog and retrieve W-006 context. A subsequent coordinator shell call captured three KOS subprocesses without printing atom bodies; each exited 0 and its stdout was decoded once:\n- `python3 -m kos validate`: 33 atoms, 47 revisions; 37 stdout bytes.\n- `python3 -m kos backlog`: one item, W-006 active; 912 stdout bytes.\n- `python3 -m kos context W-006 --depth 2`: root W-006, 13 nodes, truncated false; 21,226 stdout bytes.\n\nEvaluator session ses_dcd6b36e2ffe5UZev5B0nT389L reported an initial shell tool permission rejection (no process), then tried the exact `python -m kos validate` command and reached Bash, exit 127 (no Python/KOS process). Architect session ses_dcd6b5131ffeF4V23h3sZI9C5f separately reported Bash exit 127 for the exact documented validate, backlog and context calls, and a pre-execution denial for `python3 -B -m kos validate`. The exit 127s share the same missing launcher prerequisite. Reports are not a full permission audit; no policy was changed or bypassed. No slash command or MCP candidate was executed. Context size is checkout- and task-specific.\n",
+  "context": {},
+  "id": "E-0cf5a4df9e8a4df69e95d19622b9f210",
+  "kind": "evidence",
+  "links": [
+    {
+      "revision": 2,
+      "target": "W-006",
+      "type": "evaluates"
+    }
+  ],
+  "recorded_at": "2026-12-01T17:10:27+00:00",
+  "revision": 1,
+  "schema_version": 1,
+  "sources": [
+    ".opencode/agents/kos-evaluator.md",
+    ".opencode/agents/kos-architect.md",
+    "OpenCode coordinator shell tool, project directory"
+  ],
+  "status": "observed",
+  "tags": [],
+  "title": "Live OpenCode CLI workflow and launcher friction"
+}

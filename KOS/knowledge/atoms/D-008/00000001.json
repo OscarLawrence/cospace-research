@@ -1,0 +1,35 @@
+{
+  "author": "coordinator",
+  "body": "Retain the portable CLI and canonical JSON for validate, backlog, and context. Do not implement MCP or another transport on the strength of this pilot. The live coordinator workflow completed all three operations with python3; exact allowlisted python commands could reach Bash but failed with exit 127 for specialists because python was absent. A denial of a differently formed shell request is distinct from that launcher problem. The successful replay measured three CLI invocations and three stdout JSON decodes. It used 18 argv tokens including the bytecode-free launcher, or 6 including subcommands but excluding the launcher. The hypothetical typed design still has three calls, with 0, 0 and 2 semantic argument fields; token and field counts are different units, not savings. Typed inputs and structured output could remove shell command construction and explicit stdout decoding for the caller; this is a design property, not an observed reduction in effort. A like-for-like response still carries context bodies. No MCP run, comparative timing, productivity result, or specialist permission audit supports adoption.\n\nIf revisited, model only a project-local, opt-in stdio adapter bound at launch to one trusted KOS workspace/store. Reuse Store rather than duplicate validation, backlog logic or graph traversal. Propose validate({}), backlog({}), and context({id, depth?, limit?, revision?, at?}), with strict input objects and CLI defaults and semantics. Preserve successful payloads and ordering (the backlog array can be wrapped in an items object); distinguish graph truncation from transport limits. Separate input/store errors from startup, permission and transport failures without relying on CLI stderr text. Do not expose store paths as tool inputs, writes or arbitrary execution. Startup still requires a runtime, correct workspace and configuration; fine-grained tool permissions would need live tests and are not isolation. No migration, remote service, configuration or policy change is part of W-006.\n\nBefore reconsidering, align the documented launcher with the environment through the normal approval process and record comparable runs. Revisit if at least 3 of 10 post-setup workflows have retries or human intervention attributable to CLI syntax, permission granularity, or result handling, or if there is an explicit requirement for these reads in a shell-denied role. These are proposed triggers, not measured rates. Run a separately approved paired trial on a frozen checkout before adoption; require result parity, fixed-store and permission checks and a measured reduction in intervention, or demonstrated support for the required shell-denied workflow.\n",
+  "context": {},
+  "id": "D-008",
+  "kind": "decision",
+  "links": [
+    {
+      "revision": 2,
+      "target": "W-006",
+      "type": "relates_to"
+    },
+    {
+      "revision": 1,
+      "target": "E-0cf5a4df9e8a4df69e95d19622b9f210",
+      "type": "derives_from"
+    },
+    {
+      "revision": 1,
+      "target": "E-f992e776267847ba",
+      "type": "derives_from"
+    }
+  ],
+  "recorded_at": "2026-12-01T17:12:16+00:00",
+  "revision": 1,
+  "schema_version": 1,
+  "sources": [
+    "benchmarks/w006.py",
+    "https://opencode.ai/docs/mcp-servers (accessed 2026-12-01)",
+    "https://opencode.ai/docs/permissions (accessed 2026-12-01)"
+  ],
+  "status": "reported",
+  "tags": [],
+  "title": "Keep the CLI and defer a typed KOS adapter"
+}

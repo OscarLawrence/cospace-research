@@ -1,0 +1,41 @@
+{
+  "author": "coordinator",
+  "body": "{\"adapter_model\":{\"calls\":[{\"arguments\":{},\"semantic_fields\":0,\"tool\":\"kos_validate\"},{\"arguments\":{},\"semantic_fields\":0,\"tool\":\"kos_backlog\"},{\"arguments\":{\"depth\":2,\"id\":\"W-006\"},\"semantic_fields\":2,\"tool\":\"kos_context\"}],\"modeled_invocations\":3,\"semantic_fields\":2,\"status\":\"proposed; not implemented or tested\"},\"cli\":{\"argv_tokens\":18,\"command_argv_tokens\":6,\"observations\":[{\"argv\":[\"<sys.executable>\",\"-B\",\"-m\",\"kos\",\"validate\"],\"argv_tokens\":5,\"command_argv_tokens\":1,\"decoded_result\":{\"atoms\":34,\"revisions\":48},\"exit_code\":0,\"stdout_json_decodes\":1},{\"argv\":[\"<sys.executable>\",\"-B\",\"-m\",\"kos\",\"backlog\"],\"argv_tokens\":5,\"command_argv_tokens\":1,\"decoded_result\":{\"work_count\":1},\"exit_code\":0,\"stdout_json_decodes\":1},{\"argv\":[\"<sys.executable>\",\"-B\",\"-m\",\"kos\",\"context\",\"W-006\",\"--depth\",\"2\"],\"argv_tokens\":8,\"command_argv_tokens\":4,\"decoded_result\":{\"node_count\":14,\"root\":\"W-006\",\"truncated\":false},\"exit_code\":0,\"stdout_json_decodes\":1}],\"stdout_json_decodes\":3,\"store\":\"project default (knowledge); ambient KOS_ROOT ignored\",\"successful_invocations\":3,\"timeout_seconds_per_call\":10},\"comparison\":\"scripted 1:1 call shapes; argv tokens and fields are not equivalent units\"}\n\n[stderr]\n",
+  "context": {
+    "verification": {
+      "argv": [
+        "python3",
+        "-B",
+        "benchmarks/w006.py"
+      ],
+      "exit_code": 0,
+      "output_bytes": 1200,
+      "output_sha256": "b246915701c87d9578cd690bf614cb4269d1a1f443c4db2a3ca4fe61bda1f356",
+      "source_snapshot": {
+        "after": "f294ef68a0669857704325d251b62fb0f210fc96becd472bf23153698a5b089c",
+        "before": "f294ef68a0669857704325d251b62fb0f210fc96becd472bf23153698a5b089c",
+        "version": 1
+      },
+      "truncated": false,
+      "work_id": "W-006"
+    }
+  },
+  "id": "E-f992e776267847ba",
+  "kind": "evidence",
+  "links": [
+    {
+      "revision": 2,
+      "target": "W-006",
+      "type": "evaluates"
+    }
+  ],
+  "recorded_at": "2026-12-01T17:11:33+00:00",
+  "revision": 1,
+  "schema_version": 1,
+  "sources": [
+    "local subprocess execution"
+  ],
+  "status": "observed",
+  "tags": [],
+  "title": "Verification of W-006"
+}

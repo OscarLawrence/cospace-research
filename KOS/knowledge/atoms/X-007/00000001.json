@@ -1,0 +1,44 @@
+{
+  "author": "coordinator",
+  "body": "OpenCode specialists could encounter both a pre-execution shell rejection and Bash exit 127 for a permitted exact command. Diagnose those separately: the documented and allowlisted `python` command was missing here, while the coordinator completed the same KOS operations with `python3`, also the Makefile default. Do not convert a permission rejection into a fallback or treat the coordinator's success as specialist permission coverage. Align launcher documentation and approvals before drawing conclusions about CLI versus transport friction. The live context response was 21,226 bytes for 13 nodes; a like-for-like typed transport does not fix that payload size by itself.\n\nIndependent kos-reviewer session ses_dcd688586ffeNEi5tpduy4Cwi6 passed W-006@2 with no blockers (read-only inspection, no command executions). The reviewer noted no W-006-specific tests in the 37-test regression suite. Coordinator directly exercised the off-directory replay with KOS_ROOT ignored and injected empty backlog, a done context root, timeout, nonempty stderr, duplicate keys, malformed JSON and wrong diagnostic shape; the expected outcome passed in the supplemental checks. The replay uses the live store, not a frozen benchmark, and describes only a proposed typed adapter; there are no measured MCP results.\n",
+  "context": {},
+  "id": "X-007",
+  "kind": "experience",
+  "links": [
+    {
+      "revision": 2,
+      "target": "W-006",
+      "type": "relates_to"
+    },
+    {
+      "revision": 1,
+      "target": "D-008",
+      "type": "informs"
+    },
+    {
+      "revision": 1,
+      "target": "E-0cf5a4df9e8a4df69e95d19622b9f210",
+      "type": "derives_from"
+    },
+    {
+      "revision": 1,
+      "target": "E-f992e776267847ba",
+      "type": "derives_from"
+    },
+    {
+      "revision": 1,
+      "target": "E-ee5e731d15b24f18",
+      "type": "derives_from"
+    }
+  ],
+  "recorded_at": "2026-12-01T17:13:21+00:00",
+  "revision": 1,
+  "schema_version": 1,
+  "sources": [
+    "benchmarks/w006.py",
+    "Makefile"
+  ],
+  "status": "observed",
+  "tags": [],
+  "title": "Exact command policy and interpreter availability are separate checks"
+}

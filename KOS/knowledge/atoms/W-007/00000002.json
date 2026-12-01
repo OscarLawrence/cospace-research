@@ -1,0 +1,31 @@
+{
+  "author": "coordinator",
+  "body": "Adopt uv as the primary project environment and package-management workflow while retaining the portable standard-library KOS CLI and existing lifecycle gates. Preserve existing unrelated work and do not weaken policy or permissions.",
+  "context": {},
+  "id": "W-007",
+  "kind": "work",
+  "links": [
+    {
+      "revision": 3,
+      "target": "W-006",
+      "type": "relates_to"
+    }
+  ],
+  "recorded_at": "2026-12-01T17:15:33+00:00",
+  "revision": 2,
+  "schema_version": 1,
+  "sources": [],
+  "status": "reported",
+  "tags": [],
+  "title": "Adopt uv for project development",
+  "work": {
+    "acceptance": [
+      "A reproducible uv-managed project environment and lockfile support the existing CLI and standard-library test suite without changing KOS semantics.",
+      "Development entry points and ordinary setup documentation use uv, while the portable Python CLI remains usable and policy files are not weakened.",
+      "An independent review and executable verification cover the uv environment, CLI, regression suite and knowledge validation."
+    ],
+    "owner": "coordinator",
+    "priority": 2,
+    "state": "active"
+  }
+}

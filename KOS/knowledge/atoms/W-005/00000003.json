@@ -1,0 +1,44 @@
+{
+  "author": "coordinator",
+  "body": "Extend semantic relationships with provenance and explicit validity intervals without breaking v1 readers; propose migration policy.",
+  "context": {},
+  "id": "W-005",
+  "kind": "work",
+  "links": [
+    {
+      "target": "W-002",
+      "type": "depends_on"
+    },
+    {
+      "target": "P-001",
+      "type": "implements"
+    },
+    {
+      "revision": 1,
+      "target": "E-f9d20811bbe949d2",
+      "type": "evaluates"
+    }
+  ],
+  "recorded_at": "2026-12-01T16:59:37+00:00",
+  "revision": 3,
+  "schema_version": 1,
+  "sources": [],
+  "status": "reported",
+  "tags": [
+    "backlog",
+    "dogfood"
+  ],
+  "title": "Typed relationships and temporal context",
+  "work": {
+    "acceptance": [
+      "Decision atom specifies semantics and compatibility",
+      "Tests cover contextual and revision-aware relationships",
+      "Existing seed store migrates or remains readable"
+    ],
+    "feedback": "X-006@2 records pinned-seed and old-reader replay E-0525c937d4cf4165@1: compatibility is readability, not validity enforcement. D-007@1 specifies the migration policy and revision semantics.",
+    "owner": "coordinator",
+    "priority": 4,
+    "review": "Independent kos-reviewer PASS, no blockers (ses_dcd749e60ffe28bHVK5NopUHwQ); acceptance and two low notes recorded in X-006@2.",
+    "state": "done"
+  }
+}

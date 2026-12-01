@@ -1,0 +1,44 @@
+{
+  "author": "coordinator",
+  "body": "Measure CLI authoring friction and introduce a guided atom creation interface with validation and duplicate hints.",
+  "context": {},
+  "id": "W-004",
+  "kind": "work",
+  "links": [
+    {
+      "target": "W-002",
+      "type": "depends_on"
+    },
+    {
+      "target": "R-001",
+      "type": "implements"
+    },
+    {
+      "revision": 1,
+      "target": "E-075d91192ef94c35",
+      "type": "evaluates"
+    }
+  ],
+  "recorded_at": "2026-12-01T16:32:54+00:00",
+  "revision": 3,
+  "schema_version": 1,
+  "sources": [],
+  "status": "reported",
+  "tags": [
+    "backlog",
+    "dogfood"
+  ],
+  "title": "Make knowledge authoring ergonomic",
+  "work": {
+    "acceptance": [
+      "Create atoms without manually writing managed fields",
+      "Reject invalid input and preserve provenance",
+      "Compare authoring steps against current CLI and record feedback"
+    ],
+    "feedback": "X-004@1 records E-da8c7f8e6719435a@1: 13 versus 9 explicit fields in a scripted replay; duplicate hints arrive after publication and do not replace preflight search. D-006@1 records the design.",
+    "owner": "coordinator",
+    "priority": 3,
+    "review": "Independent kos-reviewer pass; two static phases, no blockers (ses_dcd992778ffePWgfXouECGyYYF); nonblocking notes in X-004@1.",
+    "state": "done"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "author": "coordinator",
+  "body": "Pinned pre-change seed: both readers validate 22 atoms / 28 revisions; W-005 depth-2 context matches (9 nodes); seed JSON bytes unchanged.\nEnriched v1 fixture: old reader validates and preserves metadata in show/history/context; both readers traverse by default; only the new explicit time filter excludes the expired edge in both directions without changing atom payloads.\n\n[stderr]\n",
+  "context": {
+    "verification": {
+      "argv": [
+        "python3",
+        "-c",
+        "import hashlib\nimport json\nfrom pathlib import Path\nimport subprocess\nimport sys\nimport tempfile\n\n\nseed, old_reader, scratch = map(Path, sys.argv[1:])\ncurrent = Path.cwd()\n\n\ndef cli(reader, root, *args, data=None):\n    p = subprocess.run(\n        [sys.executable, \"-B\", \"-m\", \"kos\", \"--root\", str(root), *args],\n        cwd=reader, text=True, capture_output=True, check=True, input=data,\n    )\n    return json.loads(p.stdout)\n\n\ndef ids(context):\n    return [n[\"atom\"][\"id\"] for n in context[\"nodes\"]]\n\n\ndef seed_hashes():\n    return {\n        p.relative_to(seed): hashlib.sha256(p.read_bytes()).hexdigest()\n        for p in (seed / \"atoms\").rglob(\"*.json\")\n    }\n\n\nbefore = seed_hashes()\nassert len(before) == 28\ncounts = cli(current, seed, \"validate\")\nassert counts == cli(old_reader, seed, \"validate\") == {\"atoms\": 22, \"revisions\": 28}\nseed_context = cli(current, seed, \"context\", \"W-005\", \"--depth\", \"2\")\nassert seed_context == cli(old_reader, seed, \"context\", \"W-005\", \"--depth\", \"2\")\nassert len(ids(seed_context)) == 9\nassert before == seed_hashes()\nprint(\"Pinned pre-change seed: both readers validate 22 atoms / 28 revisions; \"\n      \"W-005 depth-2 context matches (9 nodes); seed JSON bytes unchanged.\")\n\nwith tempfile.TemporaryDirectory(dir=scratch) as root:\n    for atom_id in (\"C-W005-TARGET\", \"C-W005-SOURCE\"):\n        cli(current, root, \"create\", \"claim\", \"--id\", atom_id, \"--title\", atom_id,\n            \"--author\", \"w005-smoke-test\", \"--body\", \"Disposable compatibility fixture.\")\n    link = {\n        \"type\": \"supports\", \"target\": \"C-W005-TARGET\", \"revision\": 1,\n        \"qualifiers\": {\n            \"sources\": [\"fixture-citation\"], \"context\": {\"cohort\": \"pilot\"},\n            \"validity\": {\"from\": \"2026-01-01T00:00:00Z\", \"until\": \"2026-02-01T00:00:00Z\"},\n        },\n    }\n    newer = cli(current, root, \"revise\", \"C-W005-SOURCE\", \"-\", \"--expect\", \"1\",\n                \"--author\", \"w005-smoke-test\", data=json.dumps({\"links\": [link]}))\n    assert newer[\"schema_version\"] == 1\n    assert cli(old_reader, root, \"validate\") == cli(current, root, \"validate\") == {\n        \"atoms\": 2, \"revisions\": 3,\n    }\n    assert cli(old_reader, root, \"show\", \"C-W005-SOURCE\") == newer\n    assert cli(old_reader, root, \"history\", \"C-W005-SOURCE\")[-1] == newer\n    for source, target in ((\"C-W005-SOURCE\", \"C-W005-TARGET\"),\n                           (\"C-W005-TARGET\", \"C-W005-SOURCE\")):\n        legacy = cli(old_reader, root, \"context\", source)\n        assert ids(legacy) == [source, target]\n        assert legacy == cli(current, root, \"context\", source)\n        assert legacy == cli(current, root, \"context\", source, \"--at\", \"2026-01-20T00:00:00Z\")\n        expired = cli(current, root, \"context\", source, \"--at\", \"2026-02-01T00:00:00Z\")\n        assert ids(expired) == [source]\n        assert expired[\"nodes\"][0][\"atom\"] == legacy[\"nodes\"][0][\"atom\"]\nprint(\"Enriched v1 fixture: old reader validates and preserves metadata in show/history/context; \"\n      \"both readers traverse by default; only the new explicit time filter excludes the expired edge \"\n      \"in both directions without changing atom payloads.\")",
+        "/tmp/opencode/kos-w005-seed.zQ11Gb/KOS/knowledge",
+        "/tmp/opencode/kos-w005-reader.nXrReb/KOS",
+        "/tmp/opencode"
+      ],
+      "exit_code": 0,
+      "output_bytes": 384,
+      "output_sha256": "20e31e06d567e4a0f88a90052372d6cceeaecb83b7de42def6e8d334c765aeae",
+      "source_snapshot": {
+        "after": "2e7cbd16a0d87fdab7f48d44d8473c08647b4d48ef8849f71fd593daf32503c1",
+        "before": "2e7cbd16a0d87fdab7f48d44d8473c08647b4d48ef8849f71fd593daf32503c1",
+        "version": 1
+      },
+      "truncated": false,
+      "work_id": "W-005"
+    }
+  },
+  "id": "E-0525c937d4cf4165",
+  "kind": "evidence",
+  "links": [
+    {
+      "revision": 2,
+      "target": "W-005",
+      "type": "evaluates"
+    }
+  ],
+  "recorded_at": "2026-12-01T16:58:50+00:00",
+  "revision": 1,
+  "schema_version": 1,
+  "sources": [
+    "local subprocess execution"
+  ],
+  "status": "observed",
+  "tags": [],
+  "title": "Verification of W-005"
+}

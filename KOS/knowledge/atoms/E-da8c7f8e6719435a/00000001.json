@@ -1,0 +1,40 @@
+{
+  "author": "coordinator",
+  "body": "{\"python\": \"3.12.3\", \"trials\": [{\"actions\": [\"submit\"], \"arm\": \"add\", \"case\": \"clean\", \"duplicate\": null, \"explicit_fields_per_submission\": 13, \"managed_fields_entered\": [\"schema_version\", \"revision\", \"recorded_at\", \"id\"], \"order\": 1, \"pin_corrections\": 0, \"rejection\": null, \"seed_manifest\": {\"atoms/A-seed/00000001.json\": \"7a6560f6534ba1a02a3689335e876056d9a28a624a5511974e73ada479a3398a\"}}, {\"actions\": [\"submit\"], \"arm\": \"create\", \"case\": \"clean\", \"duplicate\": null, \"explicit_fields_per_submission\": 9, \"managed_fields_entered\": [], \"order\": 1, \"pin_corrections\": 0, \"rejection\": null, \"seed_manifest\": {\"atoms/A-seed/00000001.json\": \"7a6560f6534ba1a02a3689335e876056d9a28a624a5511974e73ada479a3398a\"}}, {\"actions\": [\"submit\"], \"arm\": \"create\", \"case\": \"clean\", \"duplicate\": null, \"explicit_fields_per_submission\": 9, \"managed_fields_entered\": [], \"order\": 2, \"pin_corrections\": 0, \"rejection\": null, \"seed_manifest\": {\"atoms/A-seed/00000001.json\": \"7a6560f6534ba1a02a3689335e876056d9a28a624a5511974e73ada479a3398a\"}}, {\"actions\": [\"submit\"], \"arm\": \"add\", \"case\": \"clean\", \"duplicate\": null, \"explicit_fields_per_submission\": 13, \"managed_fields_entered\": [\"schema_version\", \"revision\", \"recorded_at\", \"id\"], \"order\": 2, \"pin_corrections\": 0, \"rejection\": null, \"seed_manifest\": {\"atoms/A-seed/00000001.json\": \"7a6560f6534ba1a02a3689335e876056d9a28a624a5511974e73ada479a3398a\"}}, {\"actions\": [\"submit\", \"submit\"], \"arm\": \"add\", \"case\": \"repair\", \"duplicate\": null, \"explicit_fields_per_submission\": 13, \"managed_fields_entered\": [\"schema_version\", \"revision\", \"recorded_at\", \"id\"], \"order\": 1, \"pin_corrections\": 1, \"rejection\": \"kos: unknown atom/revision: A-seed@999999\", \"seed_manifest\": {\"atoms/A-seed/00000001.json\": \"7a6560f6534ba1a02a3689335e876056d9a28a624a5511974e73ada479a3398a\"}}, {\"actions\": [\"submit\", \"submit\"], \"arm\": \"create\", \"case\": \"repair\", \"duplicate\": null, \"explicit_fields_per_submission\": 9, \"managed_fields_entered\": [], \"order\": 1, \"pin_corrections\": 1, \"rejection\": \"kos: unknown atom/revision: A-seed@999999\", \"seed_manifest\": {\"atoms/A-seed/00000001.json\": \"7a6560f6534ba1a02a3689335e876056d9a28a624a5511974e73ada479a3398a\"}}, {\"actions\": [\"submit\", \"submit\"], \"arm\": \"create\", \"case\": \"repair\", \"duplicate\": null, \"explicit_fields_per_submission\": 9, \"managed_fields_entered\": [], \"order\": 2, \"pin_corrections\": 1, \"rejection\": \"kos: unknown atom/revision: A-seed@999999\", \"seed_manifest\": {\"atoms/A-seed/00000001.json\": \"7a6560f6534ba1a02a3689335e876056d9a28a624a5511974e73ada479a3398a\"}}, {\"actions\": [\"submit\", \"submit\"], \"arm\": \"add\", \"case\": \"repair\", \"duplicate\": null, \"explicit_fields_per_submission\": 13, \"managed_fields_entered\": [\"schema_version\", \"revision\", \"recorded_at\", \"id\"], \"order\": 2, \"pin_corrections\": 1, \"rejection\": \"kos: unknown atom/revision: A-seed@999999\", \"seed_manifest\": {\"atoms/A-seed/00000001.json\": \"7a6560f6534ba1a02a3689335e876056d9a28a624a5511974e73ada479a3398a\"}}, {\"actions\": [\"lookup\", \"submit\"], \"arm\": \"add\", \"case\": \"duplicate\", \"duplicate\": {\"match\": \"A-seed@1\", \"when\": \"before publication (separate search)\"}, \"explicit_fields_per_submission\": 13, \"managed_fields_entered\": [\"schema_version\", \"revision\", \"recorded_at\", \"id\"], \"order\": 1, \"pin_corrections\": 0, \"rejection\": null, \"seed_manifest\": {\"atoms/A-seed/00000001.json\": \"bf35fb2e99225a850d88f5eaf5ee4f5c3a1c50a174ae97a6413333b5648c4710\"}}, {\"actions\": [\"submit\"], \"arm\": \"create\", \"case\": \"duplicate\", \"duplicate\": {\"match\": \"A-seed@1\", \"when\": \"after publication (stderr hint)\"}, \"explicit_fields_per_submission\": 9, \"managed_fields_entered\": [], \"order\": 1, \"pin_corrections\": 0, \"rejection\": null, \"seed_manifest\": {\"atoms/A-seed/00000001.json\": \"bf35fb2e99225a850d88f5eaf5ee4f5c3a1c50a174ae97a6413333b5648c4710\"}}, {\"actions\": [\"submit\"], \"arm\": \"create\", \"case\": \"duplicate\", \"duplicate\": {\"match\": \"A-seed@1\", \"when\": \"after publication (stderr hint)\"}, \"explicit_fields_per_submission\": 9, \"managed_fields_entered\": [], \"order\": 2, \"pin_corrections\": 0, \"rejection\": null, \"seed_manifest\": {\"atoms/A-seed/00000001.json\": \"bf35fb2e99225a850d88f5eaf5ee4f5c3a1c50a174ae97a6413333b5648c4710\"}}, {\"actions\": [\"lookup\", \"submit\"], \"arm\": \"add\", \"case\": \"duplicate\", \"duplicate\": {\"match\": \"A-seed@1\", \"when\": \"before publication (separate search)\"}, \"explicit_fields_per_submission\": 13, \"managed_fields_entered\": [\"schema_version\", \"revision\", \"recorded_at\", \"id\"], \"order\": 2, \"pin_corrections\": 0, \"rejection\": null, \"seed_manifest\": {\"atoms/A-seed/00000001.json\": \"bf35fb2e99225a850d88f5eaf5ee4f5c3a1c50a174ae97a6413333b5648c4710\"}}]}\n\n[stderr]\n",
+  "context": {
+    "verification": {
+      "argv": [
+        "python3",
+        "benchmarks/w004.py"
+      ],
+      "exit_code": 0,
+      "output_bytes": 4591,
+      "output_sha256": "e15d457db6bd55bcf8358c02bf4d2fac619b93a35a38cabdd71d95fa682cfad2",
+      "source_snapshot": {
+        "after": "0258c30dedc288a498a57f0ab8b814f7c9e37d628740176483cca972e11fbe68",
+        "before": "0258c30dedc288a498a57f0ab8b814f7c9e37d628740176483cca972e11fbe68",
+        "version": 1
+      },
+      "truncated": false,
+      "work_id": "W-004"
+    }
+  },
+  "id": "E-da8c7f8e6719435a",
+  "kind": "evidence",
+  "links": [
+    {
+      "revision": 2,
+      "target": "W-004",
+      "type": "evaluates"
+    }
+  ],
+  "recorded_at": "2026-12-01T16:20:28+00:00",
+  "revision": 1,
+  "schema_version": 1,
+  "sources": [
+    "local subprocess execution"
+  ],
+  "status": "observed",
+  "tags": [],
+  "title": "Verification of W-004"
+}

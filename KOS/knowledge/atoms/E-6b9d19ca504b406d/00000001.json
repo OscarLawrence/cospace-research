@@ -1,0 +1,41 @@
+{
+  "author": "coordinator",
+  "body": "opencode v2.4.3\nagent: 7/7 expected entries found: kos-architect, kos-builder, kos-coordinator, kos-curator, kos-evaluator, kos-researcher, kos-reviewer\ncommand: 5/5 expected entries found: kos-capture, kos-context, kos-next, kos-review, kos-status\n\n[stderr]\n",
+  "context": {
+    "verification": {
+      "argv": [
+        "python3",
+        "-c",
+        "import json\nfrom pathlib import Path\nimport subprocess\nfrom urllib.parse import urlencode\n\n\ndef run(*args):\n    p = subprocess.run(args, capture_output=True, text=True, timeout=15)\n    if p.returncode:\n        raise SystemExit(f\"OpenCode request failed with exit {p.returncode}\")\n    return p.stdout\n\n\nversion = run('opencode', '--version').strip()\nif not version.startswith('opencode v2.'):\n    raise SystemExit('expected an OpenCode V2 CLI')\nprint(version)\nproject = str(Path.cwd().resolve())\nexpected = {\n    'agent': {'kos-coordinator', 'kos-architect', 'kos-builder', 'kos-reviewer',\n              'kos-curator', 'kos-evaluator', 'kos-researcher'},\n    'command': {'kos-next', 'kos-context', 'kos-review', 'kos-capture', 'kos-status'},\n}\nquery = urlencode({'location[directory]': project})\nfor kind, names in expected.items():\n    response = json.loads(run('opencode', 'api', 'get', f'/api/{kind}?{query}'))\n    if response['location']['directory'] != project:\n        raise SystemExit(f'{kind}: API returned wrong project location')\n    key = 'id' if kind == 'agent' else 'name'\n    actual = {row[key] for row in response['data']}\n    missing = names - actual\n    if missing:\n        raise SystemExit(f'{kind}: missing {\", \".join(sorted(missing))}')\n    print(f'{kind}: {len(names)}/{len(names)} expected entries found: {\", \".join(sorted(names))}')"
+      ],
+      "exit_code": 0,
+      "output_bytes": 259,
+      "output_sha256": "0cb589e58e90a1c9785bd859f877d32e7265b9c961a99b30594743579a89749b",
+      "source_snapshot": {
+        "after": "0258c30dedc288a498a57f0ab8b814f7c9e37d628740176483cca972e11fbe68",
+        "before": "0258c30dedc288a498a57f0ab8b814f7c9e37d628740176483cca972e11fbe68",
+        "version": 1
+      },
+      "truncated": false,
+      "work_id": "W-001"
+    }
+  },
+  "id": "E-6b9d19ca504b406d",
+  "kind": "evidence",
+  "links": [
+    {
+      "revision": 4,
+      "target": "W-001",
+      "type": "evaluates"
+    }
+  ],
+  "recorded_at": "2026-12-01T16:38:28+00:00",
+  "revision": 1,
+  "schema_version": 1,
+  "sources": [
+    "local subprocess execution"
+  ],
+  "status": "observed",
+  "tags": [],
+  "title": "Verification of W-001"
+}

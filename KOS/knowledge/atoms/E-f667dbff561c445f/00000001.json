@@ -1,0 +1,44 @@
+{
+  "author": "coordinator",
+  "body": "\n[stderr]\nResolved 1 package in 1ms\nAudited 1 package in 0.07ms\n",
+  "context": {
+    "verification": {
+      "argv": [
+        "uv",
+        "sync",
+        "--offline",
+        "--no-python-downloads",
+        "--no-cache",
+        "--locked"
+      ],
+      "exit_code": 0,
+      "output_bytes": 64,
+      "output_sha256": "13e561635931955e0002320033fa73e5bffdbfb653fcce17c922159bf699868a",
+      "source_snapshot": {
+        "after": "f294ef68a0669857704325d251b62fb0f210fc96becd472bf23153698a5b089c",
+        "before": "f294ef68a0669857704325d251b62fb0f210fc96becd472bf23153698a5b089c",
+        "version": 1
+      },
+      "truncated": false,
+      "work_id": "W-007"
+    }
+  },
+  "id": "E-f667dbff561c445f",
+  "kind": "evidence",
+  "links": [
+    {
+      "revision": 2,
+      "target": "W-007",
+      "type": "evaluates"
+    }
+  ],
+  "recorded_at": "2026-12-01T17:16:33+00:00",
+  "revision": 1,
+  "schema_version": 1,
+  "sources": [
+    "local subprocess execution"
+  ],
+  "status": "observed",
+  "tags": [],
+  "title": "Verification of W-007"
+}
